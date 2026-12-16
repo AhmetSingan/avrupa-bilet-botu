@@ -10,6 +10,7 @@ from avrupa.depo import Depo
 from avrupa.plan import Bacak, bacaklar, kara_yolu, kisi_basi
 
 CFG = json.loads((Path(__file__).parent.parent / "avrupa/config.json").read_text("utf-8"))
+CFG["esik_kisi_basi_tl"] = 8500  # testlerdeki fiyatlar bu sınıra göre
 
 
 def kayit(hy, fiyat, kalkis, varis, bacak=1):

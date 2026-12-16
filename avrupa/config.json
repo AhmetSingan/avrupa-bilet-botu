@@ -41,7 +41,7 @@
   "havaalani_ek_eur": { "CRL": 20 },
 
   "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "diger": 2000 },
-  "esik_kisi_basi_tl": 8500,
+  "esik_kisi_basi_tl": 7000,
   "alarm_sehirleri": ["Amsterdam", "Brüksel", "Paris"],
   "alarm_tek_uc": ["Köln", "Düsseldorf"],
   "ozet_saati": 18,

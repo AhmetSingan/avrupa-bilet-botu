@@ -4,7 +4,7 @@ Sabiha Gökçen'den Amsterdam, Brüksel (BRU, CRL), Paris (CDG, ORY), Köln,
 Düsseldorf, Zürih veya Basel'e gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları,
 aktarmasız, 8–10 gece, gidiş 15 Nisan – 31 Mayıs 2027.
 
-- **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 8.500 TL'nin altına düşünce
+- **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 7.000 TL'nin altına düşünce
   (Amsterdam, Brüksel, Paris; bir uç Köln ya da Düsseldorf olabilir).
 - **Özet:** her akşam günün fiyatları.
 - Günde 2 koşu (08:41 ve 20:41 TR), GitHub Actions. Durum `bot-state` dalında.
