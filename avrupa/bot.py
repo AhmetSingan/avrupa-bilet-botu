@@ -122,10 +122,14 @@ class Bot:
         ])
 
     def alarma_uygun(self, s: Secenek) -> bool:
-        """İki ucu da alarm şehirlerinde mi? (İsviçre uçağı ucuz, treni pahalı.)"""
+        """En az bir uç tur duraklarından, öbürü durak ya da Köln/Düsseldorf.
+
+        Köln gidiş-dönüş ve İsviçre girmez: uçak ucuz, geri dönüş treni pahalı.
+        """
         adlar = self.cfg["havaalanlari"]
-        return {adlar[s.gidis.bacak.nereye],
-                adlar[s.donus.bacak.nereden]} <= set(self.cfg["alarm_sehirleri"])
+        uclar = {adlar[s.gidis.bacak.nereye], adlar[s.donus.bacak.nereden]}
+        durak = set(self.cfg["alarm_sehirleri"])
+        return bool(uclar & durak) and uclar <= durak | set(self.cfg["alarm_tek_uc"])
 
     def dogrula(self, olcut, uygun=lambda s: True) -> Secenek | None:
         """`olcut`e göre en iyinin iki bacağı da bu koşuda görülene dek yeniden sor."""
@@ -156,12 +160,15 @@ class Bot:
         self.depo.yaz(ad, self.saat().isoformat(timespec="seconds"))
 
     def alarm_gerekli(self, s: Secenek) -> bool:
-        """Eşiğin altında: günde bir, ya da fiyat %3 daha düşünce hemen."""
+        """Eşiğin altına inince bir kez; sonra ancak %3 daha ucuzlarsa.
+
+        Fiyat eşiğin üstüne çıkarsa sayaç sıfırlanır, yeniden inince haber verilir.
+        """
         if s.ucak_tl >= self.cfg["esik_kisi_basi_tl"]:
+            self.depo.yaz("son_alarm_tl", None)
             return False
         son = self.depo.oku("son_alarm_tl")
-        return (son is None or s.ucak_tl <= son * 0.97
-                or self.zamani_geldi("son_alarm", 23))
+        return son is None or s.ucak_tl <= son * 0.97
 
     def ozet_zamani(self) -> bool:
         if self.depo.oku("son_ozet") is None:
@@ -191,7 +198,6 @@ class Bot:
         if en_ucuz and self.alarm_gerekli(en_ucuz):
             if self.gonder(mesaj(self.cfg, "alarm", en_ucuz, self.liste())):
                 self.depo.yaz("son_alarm_tl", en_ucuz.ucak_tl)
-                self.damgala("son_alarm")
         if en_uygun and self.ozet_zamani():
             if self.gonder(mesaj(self.cfg, "ozet", en_uygun, self.liste())):
                 self.damgala("son_ozet")
@@ -239,7 +245,8 @@ def mesaj(cfg: dict, tur: str, s: Secenek, liste: list[Secenek]) -> str:
         satir += ["", f"En ucuz uçak: {tl(ucuz.ucak_tl)} "
                       f"({ucuz.gidis.bacak.nereye} gidiş, {ucuz.donus.bacak.nereden} dönüş). "
                       f"Alarm sınırı: {tl(cfg['esik_kisi_basi_tl'])} "
-                      f"({', '.join(cfg['alarm_sehirleri'])})."]
+                      f"({', '.join(cfg['alarm_sehirleri'])}; "
+                      f"bir ucu {' / '.join(cfg['alarm_tek_uc'])} olabilir)."]
     satir += ["", "Bagaj (20 kg) farkı ve kara yolu tahminidir; kesin fiyatı "
                   "havayolunda görün. Gidiş ve dönüş ayrı bilettir."]
     return "\n".join(satir)

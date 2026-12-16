@@ -8,7 +8,8 @@
     "ORY": "Paris",
     "ZRH": "Zürih",
     "BSL": "Basel",
-    "GVA": "Cenevre"
+    "CGN": "Köln",
+    "DUS": "Düsseldorf"
   },
   "gidis_ilk": "2027-04-15",
   "gidis_son": "2027-05-31",
@@ -26,19 +27,23 @@
     "Amsterdam-Paris": 60,
     "Zürih-Paris": 70,
     "Basel-Paris": 60,
-    "Cenevre-Paris": 60,
+    "Köln-Brüksel": 35,
+    "Köln-Amsterdam": 40,
+    "Köln-Paris": 65,
+    "Düsseldorf-Amsterdam": 35,
+    "Düsseldorf-Brüksel": 45,
+    "Düsseldorf-Paris": 75,
     "Zürih-Brüksel": 100,
     "Basel-Brüksel": 90,
-    "Cenevre-Brüksel": 100,
     "Zürih-Amsterdam": 110,
-    "Basel-Amsterdam": 100,
-    "Cenevre-Amsterdam": 120
+    "Basel-Amsterdam": 100
   },
   "havaalani_ek_eur": { "CRL": 20 },
 
   "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "diger": 2000 },
   "esik_kisi_basi_tl": 8500,
   "alarm_sehirleri": ["Amsterdam", "Brüksel", "Paris"],
+  "alarm_tek_uc": ["Köln", "Düsseldorf"],
   "ozet_saati": 18,
   "sorgu_sayisi": 80,
   "dogrulama_turu": 8,

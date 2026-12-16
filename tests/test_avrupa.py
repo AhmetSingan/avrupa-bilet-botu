@@ -107,7 +107,8 @@ def test_alarm(tmp_path):
     d = Dunya(tmp_path)
     d.kos(); d.kos()
     d.ozel = {"SAW-BSL|2027-04-20": 300, "BSL-SAW|2027-04-28": 300}
-    d.kos(limit=2000)                                 # İsviçre: alarm yok
+    d.ozel |= {"SAW-CGN|2027-04-20": 300, "CGN-SAW|2027-04-28": 300}
+    d.kos(limit=2000)                                 # İsviçre ve Köln-Köln: alarm yok
     assert len(d.mesajlar) == 2
     d.ozel = {"SAW-AMS|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000,
               "BRU-SAW|2027-04-27": 300}              # 7 gece: geçersiz
@@ -171,3 +172,17 @@ def test_sohbet_ilk_ozel_mesajdan_bulunur(tmp_path, monkeypatch):
     assert sohbet_bul("x", depo, yanit([])) is None
     assert sohbet_bul("x", depo, yanit(sonuc)) == 42
     assert sohbet_bul("x", depo, yanit([])) == 42      # saklandı
+
+
+def test_koln_gelis_duraktan_donus_alarm_verir(tmp_path):
+    d = Dunya(tmp_path)
+    d.ozel = {"SAW-CGN|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000}
+    d.kos()
+    assert "altına düştü" in d.mesajlar[0]
+    assert "Köln → Amsterdam → Brüksel → Paris" in d.mesajlar[0]
+    d.ozel = {}
+    d.kos(limit=2000)                                 # fiyat yükseldi
+    n = len(d.mesajlar)
+    d.ozel = {"SAW-CGN|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000}
+    d.kos(limit=2000)                                 # yeniden indi
+    assert len(d.mesajlar) == n + 1 and "altına düştü" in d.mesajlar[-1]

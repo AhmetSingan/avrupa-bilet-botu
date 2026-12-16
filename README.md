@@ -1,11 +1,11 @@
 # Avrupa turu bilet botu
 
-Sabiha Gökçen'den Amsterdam, Brüksel (BRU, CRL), Paris (CDG, ORY) veya İsviçre'ye
-(ZRH, BSL, GVA) gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları,
+Sabiha Gökçen'den Amsterdam, Brüksel (BRU, CRL), Paris (CDG, ORY), Köln,
+Düsseldorf, Zürih veya Basel'e gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları,
 aktarmasız, 8–10 gece, gidiş 15 Nisan – 31 Mayıs 2027.
 
 - **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 8.500 TL'nin altına düşünce
-  (yalnızca Amsterdam, Brüksel, Paris uçuşları).
+  (Amsterdam, Brüksel, Paris; bir uç Köln ya da Düsseldorf olabilir).
 - **Özet:** her akşam günün fiyatları.
 - Günde 2 koşu (08:41 ve 20:41 TR), GitHub Actions. Durum `bot-state` dalında.
 
@@ -20,7 +20,8 @@ Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Al
 | `bagaj_tl` | Tek yön, kişi başı bagajlı paket farkı (tahmin) |
 | `kara_yolu_eur` | Şehirler arası kişi başı tren/otobüs (tahmin) |
 | `esik_kisi_basi_tl` | Alarm sınırı |
-| `alarm_sehirleri` | Alarmın geçerli olduğu şehirler |
+| `alarm_sehirleri` | Alarmda en az bir ucun olması gereken şehirler |
+| `alarm_tek_uc` | Alarmda öbür uç olabilecek şehirler |
 | `ozet_saati` | Özet bu saatten sonraki ilk koşuda gider |
 
 ## Kurulum
