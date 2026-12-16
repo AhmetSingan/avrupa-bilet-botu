@@ -1,0 +1,131 @@
+import json
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from avrupa import google
+from avrupa.bot import Bot
+from avrupa.depo import Depo
+from avrupa.plan import Bacak, bacaklar, kara_yolu, kisi_basi
+
+CFG = json.loads((Path(__file__).parent.parent / "avrupa/config.json").read_text("utf-8"))
+
+
+def kayit(hy, fiyat, kalkis, varis, bacak=1):
+    parca = [None] * 22
+    parca[8], parca[10] = kalkis, varis
+    return [[None, hy, [parca] * bacak], [[None, fiyat] if fiyat else [], "tok"]]
+
+
+def sayfa(veri, ek=", sideChannel: {}"):
+    return ('<script class="ds:1" nonce="x">AF_initDataCallback({key: \'ds:1\', '
+            f"hash: '2', data:{json.dumps(veri)}{ek}}});</script>")
+
+
+def test_en_populer_bolumu_de_okunur():
+    # 24.04.2027 AMS→SAW sayfasında görülen gerçek değerler
+    html = sayfa([None, None,
+                  [[kayit(["AJet"], 5493, [12, 30], [17, 5])]],
+                  [[kayit(["Pegasus"], 15740, [16, 35], [20, 55]),
+                    kayit(["Pegasus"], None, [12, 40], [17])]]])
+    u = google.ayristir(html)
+    assert [(x.tl, x.havayolu) for x in u] == [(5493, "AJet"), (15740, "Pegasus")]
+    assert (u[0].kalkis, u[0].varis) == ("12:30", "17:05")
+
+
+def test_bos_ve_bozuk_sayfa_ayrilir():
+    assert google.ayristir(sayfa([None, None, None, None])) == []
+    assert google.ayristir(sayfa([], ", errorHasStatus: true")) == []
+    with pytest.raises(google.SayfaHatasi):
+        google.ayristir("<html>Before you continue</html>")
+    with pytest.raises(google.SayfaHatasi):
+        google.ayristir(sayfa([None, None, [[["x"]]], None]))
+
+
+def test_tarih_araligi():
+    b = bacaklar(CFG, date(2026, 12, 16))
+    gidis = [x.gun for x in b if x.nereden == "SAW"]
+    donus = [x.gun for x in b if x.nereye == "SAW"]
+    assert min(gidis) == date(2027, 4, 10) and max(gidis) == date(2027, 5, 31)
+    assert min(donus) == date(2027, 4, 18) and max(donus) == date(2027, 6, 10)
+
+
+def test_kara_yolu_sirasi():
+    _, yol = kara_yolu(CFG, "AMS", "CDG")
+    assert yol == ("Amsterdam", "Brüksel", "Paris")
+    assert kara_yolu(CFG, "AMS", "AMS")[0] > kara_yolu(CFG, "AMS", "CDG")[0]
+    for a in CFG["havaalanlari"]:
+        for b in CFG["havaalanlari"]:
+            _, yol = kara_yolu(CFG, a, b)
+            assert set(CFG["gezilecek"]) <= set(yol)
+
+
+def test_kisi_basi_bagajli():
+    assert kisi_basi(CFG, 16833, "Pegasus") == 5611 + 2057  # sitedeki Saver: 7.668
+    assert kisi_basi(CFG, 7437, "AJet") == 2479 + 1025
+
+
+class Dunya:
+    """Varsayılan: her uçuş 3 koltuk 18.000 TL (kişi başı bagajlı 8.057)."""
+
+    def __init__(self, tmp_path):
+        self.an = datetime(2026, 12, 16, 9)
+        self.ozel, self.mesajlar, self.patla = {}, [], False
+        self.yol = str(tmp_path / "a.db")
+
+    def sorgula(self, b, cfg):
+        if self.patla:
+            raise google.SayfaHatasi("engel")
+        return google.Ucus(self.ozel.get(b.anahtar, 18000), "Pegasus", 0, "10:00", "12:00")
+
+    def kos(self, **kw):
+        bot = Bot(CFG, Depo(self.yol), lambda m: self.mesajlar.append(m) or True,
+                  self.sorgula, lambda s: None, lambda: self.an)
+        bot.calis(**kw)
+        self.an += timedelta(hours=12)
+        return bot
+
+
+def test_ozet_yalniz_aksam(tmp_path):
+    d = Dunya(tmp_path)
+    bot = d.kos()                                     # 09:00 ilk koşu
+    assert len(bot.taze) == len(bot.bacaklar)
+    assert len(d.mesajlar) == 1 and "günün fiyatları" in d.mesajlar[0]
+    assert len(d.mesajlar[0]) < 4096
+    assert all(8 <= s.gece <= 10 for s in bot.liste())
+    d.kos()                                           # 21:00 özet
+    assert len(d.mesajlar) == 2
+    d.kos()                                           # ertesi 09:00 sessiz
+    assert len(d.mesajlar) == 2
+
+
+def test_alarm(tmp_path):
+    d = Dunya(tmp_path)
+    d.kos(); d.kos()
+    d.ozel = {"SAW-BSL|2027-04-20": 900, "BSL-SAW|2027-04-28": 900,
+              "SAW-AMS|2027-04-20": 300, "AMS-SAW|2027-04-27": 300}  # 7 gece: geçersiz
+    d.kos(limit=2000)                                 # AMS 2.157 + BSL 2.357
+    assert len(d.mesajlar) == 3
+    assert "altına düştü" in d.mesajlar[-1] and "4.514 TL" in d.mesajlar[-1]
+    d.kos(limit=2000)                                 # aynı gün: alarm yok, özet var
+    assert len(d.mesajlar) == 4 and "günün fiyatları" in d.mesajlar[-1]
+
+
+def test_kaybolan_ucuz_fiyat_bildirilmez(tmp_path):
+    d = Dunya(tmp_path)
+    d.kos(); d.kos()
+    depo = Depo(d.yol)
+    for a, b, g in (("SAW", "BSL", 20), ("BSL", "SAW", 28)):
+        depo.kaydet(Bacak(a, b, date(2027, 4, g)),
+                    google.Ucus(300, "AJet", 0, "1", "2"), d.an - timedelta(hours=1))
+    d.kos(limit=1)                                    # yeniden bakınca fiyat gitmiş
+    assert len(d.mesajlar) == 2
+
+
+def test_engellenince_durur_ve_uyarir(tmp_path):
+    d = Dunya(tmp_path)
+    d.patla = True
+    bot = d.kos()
+    assert len(bot.hatali) == 8
+    assert len(d.mesajlar) == 1 and "okuyamıyor" in d.mesajlar[0]

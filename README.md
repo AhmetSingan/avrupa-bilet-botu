@@ -1,0 +1,33 @@
+# Avrupa turu bilet botu
+
+Sabiha Gökçen'den Amsterdam, Brüksel (BRU, CRL), Paris (CDG, ORY) veya İsviçre'ye
+(ZRH, BSL, GVA) gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları,
+aktarmasız, 8–10 gece, gidiş 10 Nisan – 31 Mayıs 2027.
+
+- **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 5.000 TL'nin altına düşünce.
+- **Özet:** her akşam günün fiyatları.
+- Günde 2 koşu (08:41 ve 20:41 TR), GitHub Actions. Durum `bot-state` dalında.
+
+Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Alarm ve özetten
+önce seçilen iki uçuş yeniden sorgulanır.
+
+## Ayarlar (`avrupa/config.json`)
+
+| Ayar | Anlamı |
+|---|---|
+| `koltuk` | Koltuk alan yolcu (2 yetişkin + 1 çocuk = 3) |
+| `bagaj_tl` | Tek yön, kişi başı bagajlı paket farkı (tahmin) |
+| `kara_yolu_eur` | Şehirler arası kişi başı tren/otobüs (tahmin) |
+| `esik_kisi_basi_tl` | Alarm sınırı |
+| `ozet_saati` | Özet bu saatten sonraki ilk koşuda gider |
+
+## Kurulum
+
+Settings → Secrets and variables → Actions: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+
+```bash
+pip install -r requirements.txt pytest
+python -m pytest -q
+python -m avrupa.bot --limit 5 --sessiz   # deneme
+python -m avrupa.bot --rapor              # kayıtlı en iyi seçenekler
+```

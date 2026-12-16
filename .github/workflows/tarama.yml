@@ -1,0 +1,57 @@
+# Sabiha Gökçen → Amsterdam / Brüksel / Paris / İsviçre taraması.
+# Günde 2 koşu. Durum `bot-state` dalında tek commit olarak tutulur.
+# Gerekli secret'lar: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+name: Avrupa tarama
+
+on:
+  schedule:
+    - cron: '41 5,17 * * *'   # 08:41 ve 20:41 TR
+  workflow_dispatch:
+  push:                       # ilk yayında ve ayar değişince hemen çalışsın
+    branches: [main]
+    paths: ['avrupa/**', '.github/workflows/tarama.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avrupa-tarama
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120      # ilk tur ~850 sorgu; sonrakiler ~130
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Onceki durumu geri yukle
+        run: |
+          mkdir -p state
+          if git ls-remote --exit-code --heads origin bot-state >/dev/null 2>&1; then
+            git fetch --depth=1 origin bot-state
+            git show FETCH_HEAD:avrupa.db > state/avrupa.db
+          fi
+
+      - name: Tara
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -u -m avrupa.bot
+
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          [ -f state/avrupa.db ] || exit 0
+          git config user.name  "bilet-botu"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w state/avrupa.db)
+          tree=$(printf '100644 blob %s\tavrupa.db\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "durum $(date -u +%Y-%m-%dT%H:%M:%SZ)")
+          git push --force origin "$commit:refs/heads/bot-state"

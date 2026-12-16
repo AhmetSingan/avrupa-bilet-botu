@@ -1,0 +1,46 @@
+{
+  "kalkis": "SAW",
+  "havaalanlari": {
+    "AMS": "Amsterdam",
+    "BRU": "Brüksel",
+    "CRL": "Brüksel",
+    "CDG": "Paris",
+    "ORY": "Paris",
+    "ZRH": "Zürih",
+    "BSL": "Basel",
+    "GVA": "Cenevre"
+  },
+  "gidis_ilk": "2027-04-10",
+  "gidis_son": "2027-05-31",
+  "gece_min": 8,
+  "gece_max": 10,
+  "koltuk": 3,
+  "bebek": 1,
+  "max_aktarma": 0,
+
+  "gezilecek": ["Amsterdam", "Brüksel", "Paris"],
+  "eur_try": 55.3,
+  "kara_yolu_eur": {
+    "Amsterdam-Brüksel": 30,
+    "Brüksel-Paris": 35,
+    "Amsterdam-Paris": 60,
+    "Zürih-Paris": 70,
+    "Basel-Paris": 60,
+    "Cenevre-Paris": 60,
+    "Zürih-Brüksel": 100,
+    "Basel-Brüksel": 90,
+    "Cenevre-Brüksel": 100,
+    "Zürih-Amsterdam": 110,
+    "Basel-Amsterdam": 100,
+    "Cenevre-Amsterdam": 120
+  },
+  "havaalani_ek_eur": { "CRL": 20 },
+
+  "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "diger": 2000 },
+  "esik_kisi_basi_tl": 5000,
+  "ozet_saati": 18,
+  "sorgu_sayisi": 130,
+  "dogrulama_turu": 8,
+  "bekleme_sn": [1.5, 3.0],
+  "bayat_gun": 8
+}
