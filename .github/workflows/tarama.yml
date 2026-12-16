@@ -1,11 +1,11 @@
 # Sabiha Gökçen → Amsterdam / Brüksel / Paris / İsviçre taraması.
-# Günde 2 koşu. Durum `bot-state` dalında tek commit olarak tutulur.
+# Günde 4 koşu. Durum `bot-state` dalında tek commit olarak tutulur.
 # Gerekli secret: TELEGRAM_BOT_TOKEN (TELEGRAM_CHAT_ID isteğe bağlı)
 name: Avrupa tarama
 
 on:
   schedule:
-    - cron: '41 5,17 * * *'   # 08:41 ve 20:41 TR
+    - cron: '41 5,11,17,23 * * *'   # 08:41, 14:41, 20:41, 02:41 TR
   workflow_dispatch:
     inputs:
       komut:
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 120      # ilk tur ~1400 sorgu; sonrakiler ~150
+    timeout-minutes: 120      # ilk tur ~1400 sorgu; sonrakiler ~350
 
     steps:
       - uses: actions/checkout@v4

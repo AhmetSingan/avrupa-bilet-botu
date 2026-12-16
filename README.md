@@ -7,7 +7,7 @@ aktarmasız, 8–10 gece, gidiş 15 Nisan – 30 Haziran 2027.
 - **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 7.000 TL'nin altına düşünce
   (Amsterdam, Brüksel, Paris; bir uç Köln ya da Düsseldorf olabilir).
 - **Özet:** her akşam günün fiyatları.
-- Günde 2 koşu (08:41 ve 20:41 TR), GitHub Actions. Durum `bot-state` dalında.
+- Günde 4 koşu (08:41, 14:41, 20:41, 02:41 TR), GitHub Actions. Durum `bot-state` dalında.
 
 Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Alarm ve özetten
 önce seçilen iki uçuş yeniden sorgulanır.
