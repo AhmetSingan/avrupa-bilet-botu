@@ -187,37 +187,3 @@ def test_koln_gelis_duraktan_donus_alarm_verir(tmp_path):
     d.ozel = {"SAW-CGN|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000}
     d.kos(limit=2000)                                 # yeniden indi
     assert len(d.mesajlar) == n + 1 and "altına düştü" in d.mesajlar[-1]
-
-
-def test_pegasus_kampanya_raporu(tmp_path):
-    from avrupa import pegasus
-    ana, dp = Depo(str(tmp_path / "a.db")), Depo(str(tmp_path / "p.db"))
-    an, ozel, mesajlar = [datetime(2026, 12, 16, 18)], {}, []
-    ana.kaydet(Bacak("CDG", "SAW", date(2027, 4, 28)),
-               google.Ucus(13000, "AJet", 0, "12:35", "17:10"), an[0])
-
-    def sorgula(b, cfg):
-        assert cfg["hava_yolu"] == ["PC"]
-        assert not {b.nereden, b.nereye} & {"BRU", "CDG"}
-        return google.Ucus(ozel.get(b.anahtar, 18000), "Pegasus", 0, "10:00", "12:00")
-
-    def kos(gonder):
-        pegasus.calis(CFG, dp, ana, gonder, sorgula=sorgula, bekle=lambda s: None,
-                      saat=lambda: an[0])
-
-    yolla = lambda m: mesajlar.append(m) or True
-    kos(None)                                          # akşam: taban, mesaj yok
-    assert mesajlar == []
-    an[0] = datetime(2026, 12, 17, 6, 30)
-    ozel["SAW-AMS|2027-04-20"] = 1500
-    kos(yolla)
-    m = mesajlar[0]
-    assert "1 uçuş belirgin ucuzlamış" in m and "500 TL</b> (dün 6.000 TL)" in m
-    # Pegasus gidiş 500+2057, AJet dönüş 4333+1025
-    assert "7.915 TL" in m and len(m) < 4096
-    kos(yolla)                                         # yedek koşu: ikinci mesaj yok
-    assert len(mesajlar) == 1
-    an[0] = datetime(2026, 12, 18, 6, 30)
-    kos(yolla)
-    assert "yansımamış" in mesajlar[1]
-    assert len(ana.fiyatlar({"CDG-SAW|2027-04-28"}, datetime(2026, 12, 17), 4)) == 1

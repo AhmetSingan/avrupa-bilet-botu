@@ -306,8 +306,6 @@ def main() -> int:
     p.add_argument("--rapor", action="store_true")
     p.add_argument("--ozet", action="store_true",
                    help="Taramadan, kayıtlı fiyatlarla özeti hemen gönder")
-    p.add_argument("--pegasus", action="store_true",
-                   help="Yalnızca Pegasus'u tara, öncekiyle karşılaştırıp bildir")
     p.add_argument("--db", default=os.path.join(KLASOR, "..", "state", "avrupa.db"))
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, stream=sys.stdout,
@@ -334,11 +332,6 @@ def main() -> int:
         if not bot.gonder(mesaj(cfg, "ozet", liste[0], liste)):
             return 1
         log.info("Özet gönderildi.")
-        return 0
-    if a.pegasus:
-        from . import pegasus
-        pegasus.calis(cfg, Depo(os.path.join(os.path.dirname(a.db), "pegasus.db")), depo,
-                      None if a.sessiz else (lambda m: telegram(m, depo)))
         return 0
     bot.calis(a.limit)
     return 0
