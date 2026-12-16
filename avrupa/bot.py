@@ -71,14 +71,24 @@ class Bot:
         return liste[:limit]
 
     def bak(self, b: Bacak) -> None:
-        for deneme in (1, 2, 3):
+        bos = 0
+        for deneme in (1, 2, 3, 4):
             try:
                 ucus = self.sorgula(b, self.cfg)
                 break
+            except google.BosSayfa as exc:
+                # Google dolu bir gün için de ara sıra boş liste veriyor.
+                # "Uçuş yok" demek için iki ayrı boş yanıt gerekir.
+                bos += 1
+                log.info("%s boş (%d): %s", b.anahtar, bos, exc)
+                if bos == 2:
+                    ucus = None
+                    break
+                self.bekle(3)
             except Exception as exc:
                 self.son_hata = f"{type(exc).__name__}: {exc}"
-                log.warning("%s hata (%d/3): %s", b.anahtar, deneme, self.son_hata)
-                if deneme < 3:
+                log.warning("%s hata (%d/4): %s", b.anahtar, deneme, self.son_hata)
+                if deneme < 4:
                     # Google ara sıra doğrulama sayfası döndürüyor; her sorgu
                     # temiz oturumla gittiği için kısa bekleme yetiyor.
                     self.bekle(3 * deneme)

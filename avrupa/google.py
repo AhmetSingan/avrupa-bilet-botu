@@ -18,6 +18,10 @@ class SayfaHatasi(Exception):
     """Sayfa geldi ama beklenen veri yok (engel, onay sayfası, biçim değişikliği)."""
 
 
+class BosSayfa(Exception):
+    """Sayfa düzgün ama uçuş yok. Geçici de olabiliyor; çağıran taraf teyit eder."""
+
+
 @dataclass(frozen=True)
 class Ucus:
     tl: int
@@ -79,7 +83,7 @@ def ayristir(html: str) -> list[Ucus]:
     except ValueError as exc:
         raise SayfaHatasi(f"uçuş verisi okunamadı: {exc}") from exc
     if "errorHasStatus: true" in govde.lstrip()[son:]:
-        return []  # Google: bu tarihte uçuş yok
+        raise BosSayfa("Google hata durumu döndürdü")
     if not isinstance(veri, list) or len(veri) < 4:
         raise SayfaHatasi("uçuş verisinin biçimi değişmiş")
 
@@ -104,6 +108,8 @@ def ayristir(html: str) -> list[Ucus]:
                 bozuk += 1
     if satir and bozuk == satir:
         raise SayfaHatasi("uçuş satırlarının biçimi değişmiş")
+    if not ucuslar:
+        raise BosSayfa("liste boş" if not satir else f"{satir} uçuş var, fiyat yok")
     return ucuslar
 
 

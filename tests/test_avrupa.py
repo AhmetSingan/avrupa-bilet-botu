@@ -35,8 +35,11 @@ def test_en_populer_bolumu_de_okunur():
 
 
 def test_bos_ve_bozuk_sayfa_ayrilir():
-    assert google.ayristir(sayfa([None, None, None, None])) == []
-    assert google.ayristir(sayfa([], ", errorHasStatus: true")) == []
+    for bos in (sayfa([None, None, None, None]),
+                sayfa([], ", errorHasStatus: true"),
+                sayfa([None, None, None, [[kayit(["AJet"], None, [8, 40], [11, 35])]]])):
+        with pytest.raises(google.BosSayfa):
+            google.ayristir(bos)
     with pytest.raises(google.SayfaHatasi):
         google.ayristir("<html>Before you continue</html>")
     with pytest.raises(google.SayfaHatasi):
@@ -129,3 +132,23 @@ def test_engellenince_durur_ve_uyarir(tmp_path):
     bot = d.kos()
     assert len(bot.hatali) == 8
     assert len(d.mesajlar) == 1 and "okuyamıyor" in d.mesajlar[0]
+
+
+def test_tek_bos_yanit_ucus_yok_sayilmaz(tmp_path):
+    # 15.04.2027 SAW→CDG: canlıda bir kez boş geldi, oysa 12.046 TL'lik AJet vardı
+    d = Dunya(tmp_path)
+    b = Bacak("SAW", "CDG", date(2027, 4, 15))
+    for yanitlar, beklenen in ((["bos", 12046], 12046), (["bos", "bos"], None)):
+        kalan = list(yanitlar)
+
+        def sorgula(_b, _c):
+            y = kalan.pop(0)
+            if y == "bos":
+                raise google.BosSayfa("liste boş")
+            return google.Ucus(y, "AJet", 0, "08:40", "11:35")
+
+        bot = Bot(CFG, Depo(d.yol), None, sorgula, lambda s: None, lambda: d.an)
+        bot.bak(b)
+        assert bot.taze == {b.anahtar}
+        fiyat = [f.tl for f in bot.depo.fiyatlar(bot.gecerli, d.an, 8)]
+        assert fiyat == ([beklenen] if beklenen else [])
