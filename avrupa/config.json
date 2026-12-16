@@ -12,7 +12,7 @@
     "DUS": "Düsseldorf"
   },
   "gidis_ilk": "2027-04-15",
-  "gidis_son": "2027-05-31",
+  "gidis_son": "2027-06-30",
   "gece_min": 8,
   "gece_max": 10,
   "koltuk": 3,
@@ -45,7 +45,7 @@
   "alarm_sehirleri": ["Amsterdam", "Brüksel", "Paris"],
   "alarm_tek_uc": ["Köln", "Düsseldorf"],
   "ozet_saati": 18,
-  "sorgu_sayisi": 80,
+  "sorgu_sayisi": 150,
   "dogrulama_turu": 8,
   "bekleme_sn": [1.0, 2.0],
   "bayat_gun": 8

@@ -51,8 +51,8 @@ def test_tarih_araligi():
     b = bacaklar(CFG, date(2026, 12, 16))
     gidis = [x.gun for x in b if x.nereden == "SAW"]
     donus = [x.gun for x in b if x.nereye == "SAW"]
-    assert min(gidis) == date(2027, 4, 15) and max(gidis) == date(2027, 5, 31)
-    assert min(donus) == date(2027, 4, 23) and max(donus) == date(2027, 6, 10)
+    assert min(gidis) == date(2027, 4, 15) and max(gidis) == date(2027, 6, 30)
+    assert min(donus) == date(2027, 4, 23) and max(donus) == date(2027, 7, 10)
 
 
 def test_kara_yolu_sirasi():

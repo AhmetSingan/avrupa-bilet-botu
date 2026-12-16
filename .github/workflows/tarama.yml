@@ -27,7 +27,7 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 120      # ilk tur ~770 sorgu; sonrakiler ~80
+    timeout-minutes: 120      # ilk tur ~1400 sorgu; sonrakiler ~150
 
     steps:
       - uses: actions/checkout@v4
