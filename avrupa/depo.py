@@ -24,6 +24,10 @@ class Depo:
             os.makedirs(os.path.dirname(yol), exist_ok=True)
         self.db = sqlite3.connect(yol)
         self.db.executescript(SEMA)
+        # İlk sürüm Google'ın geçici hatasını "uçuş yok" diye kaydediyordu.
+        # O kayıtları sil ki ilk koşuda öncelikle yeniden bakılsın.
+        self.db.execute("DELETE FROM bacak WHERE tl IS NULL AND bakildi < '2026-12-16T14:00'")
+        self.db.commit()
 
     def oku(self, ad: str, yoksa=None):
         r = self.db.execute("SELECT deger FROM meta WHERE ad=?", (ad,)).fetchone()
