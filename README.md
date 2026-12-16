@@ -2,9 +2,10 @@
 
 Sabiha Gökçen'den Amsterdam, Brüksel (BRU, CRL), Paris (CDG, ORY) veya İsviçre'ye
 (ZRH, BSL, GVA) gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları,
-aktarmasız, 8–10 gece, gidiş 10 Nisan – 31 Mayıs 2027.
+aktarmasız, 8–10 gece, gidiş 15 Nisan – 31 Mayıs 2027.
 
-- **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 5.000 TL'nin altına düşünce.
+- **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 8.500 TL'nin altına düşünce
+  (yalnızca Amsterdam, Brüksel, Paris uçuşları).
 - **Özet:** her akşam günün fiyatları.
 - Günde 2 koşu (08:41 ve 20:41 TR), GitHub Actions. Durum `bot-state` dalında.
 
@@ -19,6 +20,7 @@ Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Al
 | `bagaj_tl` | Tek yön, kişi başı bagajlı paket farkı (tahmin) |
 | `kara_yolu_eur` | Şehirler arası kişi başı tren/otobüs (tahmin) |
 | `esik_kisi_basi_tl` | Alarm sınırı |
+| `alarm_sehirleri` | Alarmın geçerli olduğu şehirler |
 | `ozet_saati` | Özet bu saatten sonraki ilk koşuda gider |
 
 ## Kurulum

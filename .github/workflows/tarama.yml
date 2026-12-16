@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: '41 5,17 * * *'   # 08:41 ve 20:41 TR
   workflow_dispatch:
+    inputs:
+      komut:
+        description: 'tara = normal tarama, ozet = kayitli fiyatlari hemen gonder'
+        default: tara
+        type: choice
+        options: [tara, ozet]
   push:                       # ilk yayında ve ayar değişince hemen çalışsın
     branches: [main]
     paths: ['avrupa/**', '.github/workflows/tarama.yml']
@@ -21,7 +27,7 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 120      # ilk tur ~850 sorgu; sonrakiler ~130
+    timeout-minutes: 120      # ilk tur ~770 sorgu; sonrakiler ~80
 
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +49,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -u -m avrupa.bot
+        run: python -u -m avrupa.bot ${{ inputs.komut == 'ozet' && '--ozet' || '' }}
 
       - name: Durumu kaydet
         if: always()

@@ -10,7 +10,7 @@
     "BSL": "Basel",
     "GVA": "Cenevre"
   },
-  "gidis_ilk": "2027-04-10",
+  "gidis_ilk": "2027-04-15",
   "gidis_son": "2027-05-31",
   "gece_min": 8,
   "gece_max": 10,
@@ -37,10 +37,11 @@
   "havaalani_ek_eur": { "CRL": 20 },
 
   "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "diger": 2000 },
-  "esik_kisi_basi_tl": 5000,
+  "esik_kisi_basi_tl": 8500,
+  "alarm_sehirleri": ["Amsterdam", "Brüksel", "Paris"],
   "ozet_saati": 18,
-  "sorgu_sayisi": 130,
+  "sorgu_sayisi": 80,
   "dogrulama_turu": 8,
-  "bekleme_sn": [1.5, 3.0],
+  "bekleme_sn": [1.0, 2.0],
   "bayat_gun": 8
 }

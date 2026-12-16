@@ -50,8 +50,8 @@ def test_tarih_araligi():
     b = bacaklar(CFG, date(2026, 12, 16))
     gidis = [x.gun for x in b if x.nereden == "SAW"]
     donus = [x.gun for x in b if x.nereye == "SAW"]
-    assert min(gidis) == date(2027, 4, 10) and max(gidis) == date(2027, 5, 31)
-    assert min(donus) == date(2027, 4, 18) and max(donus) == date(2027, 6, 10)
+    assert min(gidis) == date(2027, 4, 15) and max(gidis) == date(2027, 5, 31)
+    assert min(donus) == date(2027, 4, 23) and max(donus) == date(2027, 6, 10)
 
 
 def test_kara_yolu_sirasi():
@@ -70,7 +70,7 @@ def test_kisi_basi_bagajli():
 
 
 class Dunya:
-    """Varsayılan: her uçuş 3 koltuk 18.000 TL (kişi başı bagajlı 8.057)."""
+    """Varsayılan: her uçuş 3 koltuk 18.000 TL (kişi başı bagajlı gidiş-dönüş 16.114)."""
 
     def __init__(self, tmp_path):
         self.an = datetime(2026, 12, 16, 9)
@@ -106,20 +106,24 @@ def test_ozet_yalniz_aksam(tmp_path):
 def test_alarm(tmp_path):
     d = Dunya(tmp_path)
     d.kos(); d.kos()
-    d.ozel = {"SAW-BSL|2027-04-20": 900, "BSL-SAW|2027-04-28": 900,
-              "SAW-AMS|2027-04-20": 300, "AMS-SAW|2027-04-27": 300}  # 7 gece: geçersiz
-    d.kos(limit=2000)                                 # AMS 2.157 + BSL 2.357
-    assert len(d.mesajlar) == 3
-    assert "altına düştü" in d.mesajlar[-1] and "4.514 TL" in d.mesajlar[-1]
-    d.kos(limit=2000)                                 # aynı gün: alarm yok, özet var
-    assert len(d.mesajlar) == 4 and "günün fiyatları" in d.mesajlar[-1]
+    d.ozel = {"SAW-BSL|2027-04-20": 300, "BSL-SAW|2027-04-28": 300}
+    d.kos(limit=2000)                                 # İsviçre: alarm yok
+    assert len(d.mesajlar) == 2
+    d.ozel = {"SAW-AMS|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000,
+              "BRU-SAW|2027-04-27": 300}              # 7 gece: geçersiz
+    d.kos(limit=2000)                                 # akşam: alarm + özet
+    assert len(d.mesajlar) == 4
+    assert "altına düştü" in d.mesajlar[2] and "8.114 TL" in d.mesajlar[2]
+    assert "günün fiyatları" in d.mesajlar[3]
+    d.kos(limit=2000)                                 # 12 saat sonra aynı fiyat: sessiz
+    assert len(d.mesajlar) == 4
 
 
 def test_kaybolan_ucuz_fiyat_bildirilmez(tmp_path):
     d = Dunya(tmp_path)
     d.kos(); d.kos()
     depo = Depo(d.yol)
-    for a, b, g in (("SAW", "BSL", 20), ("BSL", "SAW", 28)):
+    for a, b, g in (("SAW", "AMS", 20), ("AMS", "SAW", 28)):
         depo.kaydet(Bacak(a, b, date(2027, 4, g)),
                     google.Ucus(300, "AJet", 0, "1", "2"), d.an - timedelta(hours=1))
     d.kos(limit=1)                                    # yeniden bakınca fiyat gitmiş
@@ -138,7 +142,7 @@ def test_tek_bos_yanit_ucus_yok_sayilmaz(tmp_path):
     # 15.04.2027 SAW→CDG: canlıda bir kez boş geldi, oysa 12.046 TL'lik AJet vardı
     d = Dunya(tmp_path)
     b = Bacak("SAW", "CDG", date(2027, 4, 15))
-    for yanitlar, beklenen in ((["bos", 12046], 12046), (["bos", "bos"], None)):
+    for yanitlar, beklenen in ((["bos"] * 4 + [12046], 12046), (["bos"] * 5, None)):
         kalan = list(yanitlar)
 
         def sorgula(_b, _c):
@@ -163,7 +167,7 @@ def test_sohbet_ilk_ozel_mesajdan_bulunur(tmp_path, monkeypatch):
     sonuc = [{"message": {"chat": {"id": -5, "type": "group"}}},
              {"message": {"chat": {"id": 42, "type": "private"}}},
              {"message": {"chat": {"id": 99, "type": "private"}}}]
-    yanit = lambda r: lambda *a, **k: SimpleNamespace(json=lambda: {"result": r})
+    yanit = lambda r: lambda *a, **k: SimpleNamespace(json=lambda: {"ok": True, "result": r})
     assert sohbet_bul("x", depo, yanit([])) is None
     assert sohbet_bul("x", depo, yanit(sonuc)) == 42
     assert sohbet_bul("x", depo, yanit([])) == 42      # saklandı
