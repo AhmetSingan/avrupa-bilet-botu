@@ -1,6 +1,6 @@
 # Sabiha Gökçen → Amsterdam / Brüksel / Paris / İsviçre taraması.
 # Günde 2 koşu. Durum `bot-state` dalında tek commit olarak tutulur.
-# Gerekli secret'lar: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+# Gerekli secret: TELEGRAM_BOT_TOKEN (TELEGRAM_CHAT_ID isteğe bağlı)
 name: Avrupa tarama
 
 on:

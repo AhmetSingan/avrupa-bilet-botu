@@ -242,9 +242,29 @@ def mesaj(cfg: dict, tur: str, s: Secenek, liste: list[Secenek]) -> str:
     return "\n".join(satir)
 
 
-def telegram(metin: str) -> bool:
-    anahtar, sohbet = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not anahtar or not sohbet:
+def sohbet_bul(anahtar: str, depo: Depo, getir=requests.get):
+    """Chat id: secret'ta yoksa bota özelden ilk yazan kişi; bir kez bulunup saklanır."""
+    sohbet = os.environ.get("TELEGRAM_CHAT_ID") or depo.oku("sohbet")
+    if sohbet:
+        return sohbet
+    try:
+        gelen = getir(f"https://api.telegram.org/bot{anahtar}/getUpdates", timeout=30).json()
+    except (requests.RequestException, ValueError) as exc:
+        log.error("Telegram'a ulaşılamadı: %s", type(exc).__name__)
+        return None
+    for g in gelen.get("result") or []:
+        kanal = (g.get("message") or {}).get("chat") or {}
+        if kanal.get("type") == "private":
+            depo.yaz("sohbet", kanal["id"])
+            return kanal["id"]
+    log.warning("Bota henüz kimse yazmamış; Telegram'dan bir mesaj gönderin.")
+    return None
+
+
+def telegram(metin: str, depo: Depo) -> bool:
+    anahtar = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    sohbet = sohbet_bul(anahtar, depo) if anahtar else None
+    if not sohbet:
         log.warning("Telegram ayarlı değil; mesaj gönderilmedi:\n%s", metin)
         return False
     try:
@@ -274,7 +294,8 @@ def main() -> int:
     with open(os.path.join(KLASOR, "config.json"), encoding="utf-8") as fh:
         cfg = json.load(fh)
 
-    bot = Bot(cfg, Depo(a.db), (lambda m: False) if a.sessiz else telegram)
+    depo = Depo(a.db)
+    bot = Bot(cfg, depo, (lambda m: False) if a.sessiz else (lambda m: telegram(m, depo)))
 
     if a.rapor:
         for s in cesitli(bot.liste(), 20):

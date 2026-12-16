@@ -23,7 +23,10 @@ Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Al
 
 ## Kurulum
 
-Settings → Secrets and variables → Actions: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+1. Telegram'da bota bir mesaj gönder (chat id buradan kendiliğinden bulunur).
+2. Settings → Secrets and variables → Actions: `TELEGRAM_BOT_TOKEN`.
+
+`TELEGRAM_CHAT_ID` isteğe bağlıdır; verilirse o kullanılır.
 
 ```bash
 pip install -r requirements.txt pytest

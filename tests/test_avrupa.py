@@ -152,3 +152,18 @@ def test_tek_bos_yanit_ucus_yok_sayilmaz(tmp_path):
         assert bot.taze == {b.anahtar}
         fiyat = [f.tl for f in bot.depo.fiyatlar(bot.gecerli, d.an, 8)]
         assert fiyat == ([beklenen] if beklenen else [])
+
+
+def test_sohbet_ilk_ozel_mesajdan_bulunur(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from avrupa.bot import sohbet_bul
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    depo = Depo(str(tmp_path / "a.db"))
+    sonuc = [{"message": {"chat": {"id": -5, "type": "group"}}},
+             {"message": {"chat": {"id": 42, "type": "private"}}},
+             {"message": {"chat": {"id": 99, "type": "private"}}}]
+    yanit = lambda r: lambda *a, **k: SimpleNamespace(json=lambda: {"result": r})
+    assert sohbet_bul("x", depo, yanit([])) is None
+    assert sohbet_bul("x", depo, yanit(sonuc)) == 42
+    assert sohbet_bul("x", depo, yanit([])) == 42      # saklandı
