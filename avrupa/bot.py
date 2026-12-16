@@ -71,15 +71,17 @@ class Bot:
         return liste[:limit]
 
     def bak(self, b: Bacak) -> None:
-        for deneme in (1, 2):
+        for deneme in (1, 2, 3):
             try:
                 ucus = self.sorgula(b, self.cfg)
                 break
             except Exception as exc:
                 self.son_hata = f"{type(exc).__name__}: {exc}"
-                log.warning("%s hata (%d/2): %s", b.anahtar, deneme, self.son_hata)
-                if deneme == 1:
-                    self.bekle(8)
+                log.warning("%s hata (%d/3): %s", b.anahtar, deneme, self.son_hata)
+                if deneme < 3:
+                    # Google ara sıra doğrulama sayfası döndürüyor; her sorgu
+                    # temiz oturumla gittiği için kısa bekleme yetiyor.
+                    self.bekle(3 * deneme)
         else:
             self.hatali.add(b.anahtar)
             self.ust_uste += 1
