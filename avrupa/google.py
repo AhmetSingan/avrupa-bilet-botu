@@ -38,6 +38,7 @@ def sorgu(bacak: Bacak, cfg: dict):
         flights=[FlightQuery(date=bacak.gun.isoformat(),
                              from_airport=bacak.nereden,
                              to_airport=bacak.nereye,
+                             airlines=cfg.get("hava_yolu"),
                              max_stops=cfg["max_aktarma"])],
         trip="one-way",
         seat="economy",

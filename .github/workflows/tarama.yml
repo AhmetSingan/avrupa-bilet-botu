@@ -6,13 +6,17 @@ name: Avrupa tarama
 on:
   schedule:
     - cron: '41 5,11,17,23 * * *'   # 08:41, 14:41, 20:41, 02:41 TR
+    # Pegasus kampanyası, 17.12.2026 (sonra silinebilir):
+    - cron: '10 15 16 12 *'         # 16.12 18:10 TR: karşılaştırma tabanı, mesaj yok
+    - cron: '20 3 17 12 *'          # 17.12 06:20 TR: rapor
+    - cron: '20 4 17 12 *'          # 17.12 07:20 TR: yedek; rapor gittiyse atlar
   workflow_dispatch:
     inputs:
       komut:
         description: 'tara = normal tarama, ozet = kayitli fiyatlari hemen gonder'
         default: tara
         type: choice
-        options: [tara, ozet]
+        options: [tara, ozet, pegasus]
   push:                       # ilk yayında ve ayar değişince hemen çalışsın
     branches: [main]
     paths: ['avrupa/**', '.github/workflows/tarama.yml']
@@ -43,13 +47,18 @@ jobs:
           if git ls-remote --exit-code --heads origin bot-state >/dev/null 2>&1; then
             git fetch --depth=1 origin bot-state
             git show FETCH_HEAD:avrupa.db > state/avrupa.db
+            git show FETCH_HEAD:pegasus.db > state/pegasus.db 2>/dev/null || rm -f state/pegasus.db
           fi
 
       - name: Tara
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -u -m avrupa.bot ${{ inputs.komut == 'ozet' && '--ozet' || '' }}
+        run: >-
+          python -u -m avrupa.bot
+          ${{ inputs.komut == 'ozet' && '--ozet' || '' }}
+          ${{ (inputs.komut == 'pegasus' || endsWith(github.event.schedule, ' 17 12 *')) && '--pegasus' || '' }}
+          ${{ endsWith(github.event.schedule, ' 16 12 *') && '--pegasus --sessiz' || '' }}
 
       - name: Durumu kaydet
         if: always()
@@ -57,7 +66,10 @@ jobs:
           [ -f state/avrupa.db ] || exit 0
           git config user.name  "bilet-botu"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          blob=$(git hash-object -w state/avrupa.db)
-          tree=$(printf '100644 blob %s\tavrupa.db\n' "$blob" | git mktree)
+          tree=$(for f in avrupa.db pegasus.db; do
+            if [ -f "state/$f" ]; then
+              printf '100644 blob %s\t%s\n' "$(git hash-object -w "state/$f")" "$f"
+            fi
+          done | git mktree)
           commit=$(git commit-tree "$tree" -m "durum $(date -u +%Y-%m-%dT%H:%M:%SZ)")
           git push --force origin "$commit:refs/heads/bot-state"
