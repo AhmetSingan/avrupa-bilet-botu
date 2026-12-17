@@ -65,11 +65,7 @@ class Bot:
         liste = list(self.bacaklar)
         random.Random(2027).shuffle(liste)
         liste.sort(key=lambda b: bakildi.get(b.anahtar, ""))
-        if limit is None:
-            # İlk tur tek seferde biter; yarım veriyle "en ucuz" demek yanıltıcı.
-            ilk_tur = sum(b.anahtar not in bakildi for b in liste)
-            limit = max(self.cfg["sorgu_sayisi"], ilk_tur)
-        return liste[:limit]
+        return liste[:self.cfg["sorgu_sayisi"] if limit is None else limit]
 
     def bak(self, b: Bacak) -> None:
         # Google isteklerin yarısına yakınında doğrulama sayfası ya da "hata
@@ -121,20 +117,10 @@ class Bot:
             if f.bacak.anahtar not in self.hatali
         ])
 
-    def alarma_uygun(self, s: Secenek) -> bool:
-        """En az bir uç tur duraklarından, öbürü durak ya da Köln/Düsseldorf.
-
-        Köln gidiş-dönüş ve İsviçre girmez: uçak ucuz, geri dönüş treni pahalı.
-        """
-        adlar = self.cfg["havaalanlari"]
-        uclar = {adlar[s.gidis.bacak.nereye], adlar[s.donus.bacak.nereden]}
-        durak = set(self.cfg["alarm_sehirleri"])
-        return bool(uclar & durak) and uclar <= durak | set(self.cfg["alarm_tek_uc"])
-
-    def dogrula(self, olcut, uygun=lambda s: True) -> Secenek | None:
+    def dogrula(self, olcut) -> Secenek | None:
         """`olcut`e göre en iyinin iki bacağı da bu koşuda görülene dek yeniden sor."""
         for _ in range(self.cfg["dogrulama_turu"]):
-            liste = [s for s in self.liste() if uygun(s)]
+            liste = self.liste()
             if not liste:
                 return None
             aday = min(liste, key=olcut)
@@ -148,8 +134,7 @@ class Bot:
                 self.bak(b)
                 self.bekle(random.uniform(*self.cfg["bekleme_sn"]))
         taze = [s for s in self.liste()
-                if uygun(s)
-                and {s.gidis.bacak.anahtar, s.donus.bacak.anahtar} <= self.taze]
+                if {s.gidis.bacak.anahtar, s.donus.bacak.anahtar} <= self.taze]
         return min(taze, key=olcut) if taze else None
 
     def zamani_geldi(self, ad: str, saat: float) -> bool:
@@ -185,7 +170,7 @@ class Bot:
 
     def calis(self, limit: int | None = None) -> None:
         self.tara(limit)
-        en_ucuz = self.dogrula(lambda s: (s.ucak_tl, s.toplam), self.alarma_uygun)
+        en_ucuz = self.dogrula(lambda s: (s.ucak_tl, s.toplam))
         en_uygun = self.dogrula(lambda s: (s.toplam, s.ucak_tl))
         log.info("Koşu: %d başarılı, %d hatalı, %d fiyatlı.",
                  len(self.taze), len(self.hatali), self.fiyatli)
@@ -193,7 +178,7 @@ class Bot:
         sorunlu = (self.ust_uste >= UST_USTE_HATA
                    or (self.fiyatli == 0 and len(self.taze) + len(self.hatali) >= 20))
         if sorunlu:
-            if self.zamani_geldi("son_uyari", 12) and self.gonder(
+            if self.zamani_geldi("son_uyari", 20) and self.gonder(
                     "⚠️ <b>Avrupa bilet botu fiyat okuyamıyor</b>\n\n"
                     f"Son hata: <code>{html.escape(self.son_hata[:300]) or '-'}</code>\n"
                     "Google engellemiş ya da sayfa yapısını değiştirmiş olabilir."):
@@ -219,7 +204,7 @@ BASLIK = {
 
 
 def _bacak(cfg: dict, simge: str, f, kisi_tl: int) -> str:
-    adlar = {cfg["kalkis"]: "Sabiha Gökçen", **cfg["havaalanlari"]}
+    adlar = {**cfg["kalkis_adlari"], **cfg["havaalanlari"]}
     b = f.bacak
     return (f"{simge} <b>{gun(b.gun)}</b> {f.kalkis}–{f.varis}\n"
             f"{adlar[b.nereden]} ({b.nereden}) → {adlar[b.nereye]} ({b.nereye})\n"
@@ -236,6 +221,8 @@ def mesaj(cfg: dict, tur: str, s: Secenek, liste: list[Secenek]) -> str:
         f"👨‍👩‍👧 {cfg['koltuk']} koltuk: {tl(s.ucak_tl * cfg['koltuk'])} + bebek ücreti",
         f"🚆 {' → '.join(s.rota)}: kişi başı ~{tl(s.kara_tl)}",
     ]
+    if s.gidis.bacak.nereden != s.donus.bacak.nereye:
+        satir.append("⚠️ Gidiş ve dönüş İstanbul'da farklı havalimanından.")
     if tur == "ozet":
         cift = (s.gidis.bacak.nereye, s.donus.bacak.nereden)
         diger = [d for d in cesitli(liste, 8)
@@ -243,17 +230,17 @@ def mesaj(cfg: dict, tur: str, s: Secenek, liste: list[Secenek]) -> str:
         if diger:
             satir += ["", "<b>Diğer rotalar</b> (kişi başı bagajlı uçak + kara yolu):"]
             satir += [
-                f"• {d.gidis.bacak.nereye} gidiş, {d.donus.bacak.nereden} dönüş: "
+                f"• {d.gidis.bacak.nereden}→{d.gidis.bacak.nereye}, "
+                f"{d.donus.bacak.nereden}→{d.donus.bacak.nereye}: "
                 f"<b>{tl(d.ucak_tl)}</b> + ~{tl(d.kara_tl)} "
                 f"({d.gidis.bacak.gun:%d.%m}–{d.donus.bacak.gun:%d.%m})"
                 for d in diger
             ]
         ucuz = min(liste, key=lambda x: x.ucak_tl)
         satir += ["", f"En ucuz uçak: {tl(ucuz.ucak_tl)} "
-                      f"({ucuz.gidis.bacak.nereye} gidiş, {ucuz.donus.bacak.nereden} dönüş). "
-                      f"Alarm sınırı: {tl(cfg['esik_kisi_basi_tl'])} "
-                      f"({', '.join(cfg['alarm_sehirleri'])}; "
-                      f"bir ucu {' / '.join(cfg['alarm_tek_uc'])} olabilir)."]
+                      f"({ucuz.gidis.bacak.nereden}→{ucuz.gidis.bacak.nereye}, "
+                      f"{ucuz.donus.bacak.nereden}→{ucuz.donus.bacak.nereye}). "
+                      f"Alarm sınırı: {tl(cfg['esik_kisi_basi_tl'])}."]
     satir += ["", "Bagaj (20 kg) farkı ve kara yolu tahminidir; kesin fiyatı "
                   "havayolunda görün. Gidiş ve dönüş ayrı bilettir."]
     return "\n".join(satir)

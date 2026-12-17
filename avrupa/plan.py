@@ -67,9 +67,8 @@ class Secenek:
 def bacaklar(cfg: dict, bugun: date) -> list[Bacak]:
     ilk = date.fromisoformat(cfg["gidis_ilk"])
     son = date.fromisoformat(cfg["gidis_son"])
-    ev = cfg["kalkis"]
     sonuc = []
-    for kod in cfg["havaalanlari"]:
+    for ev, kod in ((e, k) for e, kodlar in cfg["kalkis"].items() for k in kodlar):
         for bas, bit, gidis in (
             (ilk, son, True),
             (ilk + timedelta(days=cfg["gece_min"]),
@@ -102,17 +101,20 @@ def kara_yolu(cfg: dict, inis: str, kalkis: str) -> tuple[int, tuple[str, ...]]:
 
 
 def secenekler(cfg: dict, fiyatlar: list[Fiyat]) -> list[Secenek]:
-    """Geçerli bütün gidiş + dönüş eşleşmeleri, toplam maliyete göre sıralı."""
+    """Geçerli bütün gidiş + dönüş eşleşmeleri, toplam maliyete göre sıralı.
+
+    Sabiha'dan gidip İstanbul Havalimanı'na dönmek (ve tersi) de geçerlidir.
+    """
     ev = cfg["kalkis"]
     donusler: dict[date, list[Fiyat]] = {}
     for f in fiyatlar:
-        if f.bacak.nereye == ev:
+        if f.bacak.nereye in ev:
             donusler.setdefault(f.bacak.gun, []).append(f)
 
     kara: dict[tuple[str, str], tuple[int, tuple[str, ...]]] = {}
     sonuc = []
     for g in fiyatlar:
-        if g.bacak.nereden != ev:
+        if g.bacak.nereden not in ev:
             continue
         for gece in range(cfg["gece_min"], cfg["gece_max"] + 1):
             for d in donusler.get(g.bacak.gun + timedelta(days=gece), []):

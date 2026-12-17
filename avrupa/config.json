@@ -1,15 +1,15 @@
 {
-  "kalkis": "SAW",
+  "kalkis": {
+    "SAW": ["AMS", "BRU", "CRL", "CDG", "ORY"],
+    "IST": ["AMS", "BRU", "CDG", "ORY"]
+  },
+  "kalkis_adlari": { "SAW": "Sabiha Gökçen", "IST": "İstanbul Havalimanı" },
   "havaalanlari": {
     "AMS": "Amsterdam",
     "BRU": "Brüksel",
     "CRL": "Brüksel",
     "CDG": "Paris",
-    "ORY": "Paris",
-    "ZRH": "Zürih",
-    "BSL": "Basel",
-    "CGN": "Köln",
-    "DUS": "Düsseldorf"
+    "ORY": "Paris"
   },
   "gidis_ilk": "2027-04-15",
   "gidis_son": "2027-06-30",
@@ -24,26 +24,12 @@
   "kara_yolu_eur": {
     "Amsterdam-Brüksel": 30,
     "Brüksel-Paris": 35,
-    "Amsterdam-Paris": 60,
-    "Zürih-Paris": 70,
-    "Basel-Paris": 60,
-    "Köln-Brüksel": 35,
-    "Köln-Amsterdam": 40,
-    "Köln-Paris": 65,
-    "Düsseldorf-Amsterdam": 35,
-    "Düsseldorf-Brüksel": 45,
-    "Düsseldorf-Paris": 75,
-    "Zürih-Brüksel": 100,
-    "Basel-Brüksel": 90,
-    "Zürih-Amsterdam": 110,
-    "Basel-Amsterdam": 100
+    "Amsterdam-Paris": 60
   },
   "havaalani_ek_eur": { "CRL": 20 },
 
-  "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "diger": 2000 },
+  "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "Turkish Airlines": 1128, "diger": 2000 },
   "esik_kisi_basi_tl": 7000,
-  "alarm_sehirleri": ["Amsterdam", "Brüksel", "Paris"],
-  "alarm_tek_uc": ["Köln", "Düsseldorf"],
   "ozet_saati": 18,
   "sorgu_sayisi": 350,
   "dogrulama_turu": 8,

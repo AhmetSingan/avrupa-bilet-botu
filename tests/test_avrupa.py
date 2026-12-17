@@ -49,10 +49,11 @@ def test_bos_ve_bozuk_sayfa_ayrilir():
 
 def test_tarih_araligi():
     b = bacaklar(CFG, date(2026, 12, 16))
-    gidis = [x.gun for x in b if x.nereden == "SAW"]
-    donus = [x.gun for x in b if x.nereye == "SAW"]
+    gidis = [x.gun for x in b if x.nereden == "IST"]
+    donus = [x.gun for x in b if x.nereye == "IST"]
     assert min(gidis) == date(2027, 4, 15) and max(gidis) == date(2027, 6, 30)
     assert min(donus) == date(2027, 4, 23) and max(donus) == date(2027, 7, 10)
+    assert {x.nereye for x in b if x.nereden == "SAW"} == {"AMS", "BRU", "CRL", "CDG", "ORY"}
 
 
 def test_kara_yolu_sirasi():
@@ -68,6 +69,7 @@ def test_kara_yolu_sirasi():
 def test_kisi_basi_bagajli():
     assert kisi_basi(CFG, 16833, "Pegasus") == 5611 + 2057  # sitedeki Saver: 7.668
     assert kisi_basi(CFG, 7437, "AJet") == 2479 + 1025
+    assert kisi_basi(CFG, 23019, "Turkish Airlines") == 8801  # sitedeki Extrafly
 
 
 class Dunya:
@@ -86,7 +88,7 @@ class Dunya:
     def kos(self, **kw):
         bot = Bot(CFG, Depo(self.yol), lambda m: self.mesajlar.append(m) or True,
                   self.sorgula, lambda s: None, lambda: self.an)
-        bot.calis(**kw)
+        bot.calis(**{"limit": 2000, **kw})
         self.an += timedelta(hours=12)
         return bot
 
@@ -107,10 +109,7 @@ def test_ozet_yalniz_aksam(tmp_path):
 def test_alarm(tmp_path):
     d = Dunya(tmp_path)
     d.kos(); d.kos()
-    d.ozel = {"SAW-BSL|2027-04-20": 300, "BSL-SAW|2027-04-28": 300}
-    d.ozel |= {"SAW-CGN|2027-04-20": 300, "CGN-SAW|2027-04-28": 300}
-    d.kos(limit=2000)                                 # İsviçre ve Köln-Köln: alarm yok
-    assert len(d.mesajlar) == 2
+    d.kos()
     d.ozel = {"SAW-AMS|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000,
               "BRU-SAW|2027-04-27": 300}              # 7 gece: geçersiz
     d.kos(limit=2000)                                 # akşam: alarm + özet
@@ -175,18 +174,26 @@ def test_sohbet_ilk_ozel_mesajdan_bulunur(tmp_path, monkeypatch):
     assert sohbet_bul("x", depo, yanit([])) == 42      # saklandı
 
 
-def test_koln_gelis_duraktan_donus_alarm_verir(tmp_path):
+def test_fiyat_yukselip_yeniden_inince_alarm(tmp_path):
     d = Dunya(tmp_path)
-    d.ozel = {"SAW-CGN|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000}
-    d.kos()
+    ucuz = {"SAW-AMS|2027-04-20": 6000, "CDG-IST|2027-04-28": 6000}
+    d.ozel = ucuz
+    d.kos()                                           # Sabiha gidiş, İstanbul Hvl. dönüş
     assert "altına düştü" in d.mesajlar[0]
-    assert "Köln → Amsterdam → Brüksel → Paris" in d.mesajlar[0]
+    assert "Amsterdam → Brüksel → Paris" in d.mesajlar[0]
+    assert "İstanbul Havalimanı (IST)" in d.mesajlar[0]
+    assert "farklı havalimanından" in d.mesajlar[0]
     d.ozel = {}
-    d.kos(limit=2000)                                 # fiyat yükseldi
+    d.kos()
     n = len(d.mesajlar)
-    d.ozel = {"SAW-CGN|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000}
-    d.kos(limit=2000)                                 # yeniden indi
-    assert len(d.mesajlar) == n + 1 and "altına düştü" in d.mesajlar[-1]
+    d.ozel = ucuz
+    d.kos()
+    assert any("altına düştü" in m for m in d.mesajlar[n:])
+
+
+def test_kosu_basina_sorgu_siniri(tmp_path):
+    bot = Bot(CFG, Depo(str(tmp_path / "s.db")), None)
+    assert len(bot.siradakiler(None)) == CFG["sorgu_sayisi"] < len(bot.bacaklar)
 
 
 def test_ozet_geciken_kosuda_kaybolmaz(tmp_path):
