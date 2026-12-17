@@ -14,4 +14,4 @@ jobs:
       - run: |
           git config user.name bilet-botu
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f log.txt && git commit -m "olcum sonucu [skip ci]" && git push
+          git add -f ist.db log.txt && git commit -m "olcum sonucu [skip ci]" && git push
