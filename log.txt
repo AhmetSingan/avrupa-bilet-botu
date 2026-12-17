@@ -1,0 +1,253 @@
+119
+INFO:avrupa:119 tek yön uçuş gününden 119 tanesine bakılacak.
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDREdyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CDG-IST|2027-05-25 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDREdyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CDG-IST|2027-05-25 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMjUoAGoFEgNDREdyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489958_AeR99znJIqPsp-mE0ceFjzhI5Lqjg6uZ2pA_D0wIdlW0_XlqSA&sg_fe=flights&ei=JoUja-23H8Go4O0Pxa_YyQU 200
+INFO:avrupa:CDG-IST|2027-05-25 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMjUoAGoFEgNDREdyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489960_AeR99zlMHHwYUm81PbObibvyssZL8gI5_JyTcrrTVSFMhilNuA&sg_fe=flights&ei=KIUja8qPCeWF4O0PqsCuoAg 200
+INFO:avrupa:CDG-IST|2027-05-25 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDREdyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CDG-IST|2027-05-25 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489963_AeR99zlLlg3Yi9AoxpdwC2q6X3meJ8gX2bLH8T7PB4Csxw_1kA&sg_fe=flights&ei=K4Uja-WyFOWF4O0PqsCuoAg 200
+INFO:avrupa:IST-BRU|2027-06-23 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-06-23 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-06-23 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-06-23 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489970_AeR99zkRtleXO1s7qItmlYFmI1O2t-KbGc1k2K3jddZz4yRyEg&sg_fe=flights&ei=MoUja_TRDtqa4O0PkoGWqA8 200
+INFO:avrupa:IST-BRU|2027-06-23 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMDQoAGoFEgNCUlVyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489971_AeR99zkmFqF7BE7rTof0NJkGokDc2tZyMGYHxjHT9_FWi49SzA&sg_fe=flights&ei=M4Uja_viK-CY4O0Pu_DngAk 200
+INFO:avrupa:BRU-IST|2027-05-04 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMDQoAGoFEgNCUlVyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:BRU-IST|2027-05-04 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMDQoAGoFEgNCUlVyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:BRU-IST|2027-05-04 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMDQoAGoFEgNCUlVyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:BRU-IST|2027-05-04 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMDQoAGoFEgNCUlVyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:BRU-IST|2027-05-04 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-04-29 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-04-29 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDQtMjkoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489983_AeR99zklKLJcN3q8ciSYuBnn_iV0MG4wuLzVtipwCpCQbmXiDg&sg_fe=flights&ei=P4Uja7XbMNeo4O0Pq7zgsQY 200
+INFO:avrupa:CGN-IST|2027-04-29 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDQtMjkoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489985_AeR99zkFsHamIxVbetq3XMaq_mOWBUPB26lsot4ljRrIiw_CrQ&sg_fe=flights&ei=QYUja77dGoWX4O0P0rK3mAM 200
+INFO:avrupa:CGN-IST|2027-04-29 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-04-29 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMTcoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489989_AeR99zkWtSudodcmw6bgjqKX-sUikQvP62VpZHDAAifuoxAT3g&sg_fe=flights&ei=RYUja5SMA9eo4O0Pq7zgsQY 200
+INFO:avrupa:ORY-IST|2027-06-17 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMTcoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489990_AeR99zk0p3bmzSE29WGp5jp32B6Airj1KqQ1WevnxP__TBJ5Zw&sg_fe=flights&ei=RoUja8qOJv6P4O0P1PezmAg 200
+INFO:avrupa:ORY-IST|2027-06-17 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMTcoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797489992_AeR99zn4SJS5datOFwA0s3-TfiXW6JgjADpqSCNH6D129oiH5w&sg_fe=flights&ei=SIUja4_aD_6P4O0P1PezmAg 200
+INFO:avrupa:ORY-IST|2027-06-17 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-06-17 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-06-17 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-04-29 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-04-29 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-04-29 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-04-29 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjkoAGoFEgNJU1RyBRIDQlJVQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-BRU|2027-04-29 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-25 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-25 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-25 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-25 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-25 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-13 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-13 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-13 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-13 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-13 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDQ0dOQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CGN|2027-05-25 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDQ0dOQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CGN|2027-05-25 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDQ0dOQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CGN|2027-05-25 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDQ0dOQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CGN|2027-05-25 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDQ0dOQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CGN|2027-05-25 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-17 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-17 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMTcoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490036_AeR99zmTLkHi3nvqdV7JliZhj1-jMNR96GClGdMIh3Y0dm4VpQ&sg_fe=flights&ei=dIUja4GmMOaU4O0PiuKn-As 200
+INFO:avrupa:CGN-IST|2027-06-17 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-17 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-17 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490042_AeR99zlKvMmsgltupyuDovFNu4FDMLHBA1hHMf76fpxlIlne0Q&sg_fe=flights&ei=eoUja6XjE92q4O0P4qeJoAQ 200
+INFO:avrupa:IST-DUS|2027-05-25 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-05-25 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-05-25 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-05-25 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-05-25 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMTMoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490050_AeR99zmbU8W0htS9S_-PmsqDqo0SgDHxCRUfzGp_7SEPKw103w&sg_fe=flights&ei=goUja_DhPKOOru0P1dvP2Qc 200
+INFO:avrupa:IST-AMS|2027-05-13 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-05-13 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-05-13 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-05-13 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-05-13 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDgoAGoFEgNaUkhyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490059_AeR99znC86G4p8BW6F_W1kZ5Hxe82P6j_vSfn9cs8a724FaQLA&sg_fe=flights&ei=i4Uja6XQOf6P4O0P1PezmAg 200
+INFO:avrupa:ZRH-IST|2027-06-08 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDgoAGoFEgNaUkhyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490061_AeR99zmsJ1EtgSIaxl3D838YXmxaZELbCbfPtyE2YgvSfhUG8Q&sg_fe=flights&ei=jYUja6zPH5ul4O0P27u42Aw 200
+INFO:avrupa:ZRH-IST|2027-06-08 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNaUkhyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ZRH-IST|2027-06-08 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNaUkhyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ZRH-IST|2027-06-08 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNaUkhyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ZRH-IST|2027-06-08 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMDQoAGoFEgNEVVNyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:DUS-IST|2027-05-04 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMDQoAGoFEgNEVVNyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:DUS-IST|2027-05-04 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMDQoAGoFEgNEVVNyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490072_AeR99zmdBHzQB4uKGRw8EJ3-M33WGhCFUE6JsbECyaJ3RaXtDA&sg_fe=flights&ei=mIUja7SfBd2q4O0P4qeJoAQ 200
+INFO:avrupa:DUS-IST|2027-05-04 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMDQoAGoFEgNEVVNyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490073_AeR99zmsiLjTeBWz6f1Fut4b4Xb-0pfH2pvQHJdPZ_VA8hTMhg&sg_fe=flights&ei=mYUja-qLKMGo4O0Pxa_YyQU 200
+INFO:avrupa:DUS-IST|2027-05-04 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMDQoAGoFEgNEVVNyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490075_AeR99zn5Qn3CC3c1iclQMzQrIScDAmWB10xXsaFGUnhAesuxlA&sg_fe=flights&ei=m4Uja8S7EYWX4O0P0rK3mAM 200
+INFO:avrupa:DUS-IST|2027-05-04 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMjUoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490076_AeR99zlb_s_7QNXOF0Ncq23PDO-eEulj6WO8C-jePJXRuNYBzQ&sg_fe=flights&ei=nIUja7-yO-aU4O0PiuKn-As 200
+INFO:avrupa:ORY-IST|2027-05-25 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-25 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-25 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMjUoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:ORY-IST|2027-05-25 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMjUoAGoFEgNPUllyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490083_AeR99zlQ7ENkwWyPKAxibuXMCndd70bkLYnr_9KJJjN45LsOKQ&sg_fe=flights&ei=o4Uja8XyO9eo4O0Pq7zgsQY 200
+INFO:avrupa:ORY-IST|2027-05-25 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQ0RHQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490085_AeR99znhpYc-gmEgwFZNotR_yGT0wlFLxdu55IOTyCh77mTJVA&sg_fe=flights&ei=pYUja66hIsGo4O0Pxa_YyQU 200
+INFO:avrupa:IST-CDG|2027-06-23 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQ0RHQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CDG|2027-06-23 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQ0RHQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CDG|2027-06-23 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQ0RHQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490090_AeR99zl78fIVqwQK0NY5qG7UYnpe9WtpVL5Eol41qo7jrm3LRA&sg_fe=flights&ei=qoUja4DrKq2Tru0PlqXUsAg 200
+INFO:avrupa:IST-CDG|2027-06-23 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDQ0RHQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-CDG|2027-06-23 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-13 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-13 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDUtMTMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490097_AeR99znmv0JZlKaVCbz3in2ZorPzg3fh8v4xbRyMo54Cm5YyXg&sg_fe=flights&ei=sYUja-3CMOaU4O0PiuKn-As 200
+INFO:avrupa:CGN-IST|2027-05-13 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-13 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDUtMTMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-05-13 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNJU1RyBRIDT1JZQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ORY|2027-06-03 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNJU1RyBRIDT1JZQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ORY|2027-06-03 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNJU1RyBRIDT1JZQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ORY|2027-06-03 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNJU1RyBRIDT1JZQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ORY|2027-06-03 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNJU1RyBRIDT1JZQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ORY|2027-06-03 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-06-08 deneme 1/5: Google hata durumu döndürdü
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-06-08 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-AMS|2027-06-08 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490116_AeR99zkkk8E0oxijqzsvh3-XQl4sK_GOIjXIhgsylvHmVaglyA&sg_fe=flights&ei=xIUja7qRLZul4O0P27u42Aw 200
+INFO:avrupa:IST-AMS|2027-06-08 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDQU1TQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490118_AeR99zkV-B2Ewqtoq-JtH95kQziZcPWh0zGiFgFZSvETLuMLww&sg_fe=flights&ei=xoUja-qGE9Swru0P1-rXsQo 200
+INFO:avrupa:IST-AMS|2027-06-08 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-06-23 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-06-23 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-06-23 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490125_AeR99zmtWuqP3hiE-wR9UsMObJEPYSebEHQ6Kzis4mV17u70Vg&sg_fe=flights&ei=zYUja8eMLN2q4O0P4qeJoAQ 200
+INFO:avrupa:IST-DUS|2027-06-23 deneme 4/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNJU1RyBRIDRFVTQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-DUS|2027-06-23 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-17 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-17 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-17 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-17 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMTcoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-17 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDQtMjAoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490137_AeR99zkvxONFzFvW-0K3PIb8kw8scnG3GhO-SWAB8FWYawp2ow&sg_fe=flights&ei=2YUja8HPN-aU4O0PiuKn-As 200
+INFO:avrupa:IST-ZRH|2027-04-20 deneme 1/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjAoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-04-20 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDQtMjAoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490141_AeR99zkPENNKO9vQgcZtbpehdj7UVURlX5XqWANUiC78cU8FzA&sg_fe=flights&ei=3YUja_idE62Tru0PlqXUsAg 200
+INFO:avrupa:IST-ZRH|2027-04-20 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDQtMjAoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-04-20 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDQtMjAoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490144_AeR99zkASi4KCluyc1rTBuG7Owqz6rm0rwrmhrTHq7eppXNgrA&sg_fe=flights&ei=4IUja_6uJuCY4O0Pu_DngAk 200
+INFO:avrupa:IST-ZRH|2027-04-20 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-08 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490148_AeR99zmR8sMPHsy7vq5Js5m81q0M9Df_B0jfbUDFHDVk_G7_KA&sg_fe=flights&ei=5IUja9-ZI62Tru0PlqXUsAg 200
+INFO:avrupa:IST-ZRH|2027-06-08 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-08 deneme 3/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:IST-ZRH|2027-06-08 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDgoAGoFEgNJU1RyBRIDWlJIQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490153_AeR99zm23--x876ykWF_aI9sx5Vosqa1_n8HtwOttglE_MB2Bw&sg_fe=flights&ei=6YUja7-gNeWF4O0PqsCuoAg 200
+INFO:avrupa:IST-ZRH|2027-06-08 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-03 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-03 deneme 2/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490158_AeR99zlbdEp3cVjHEZxU41E-pUCkaGGZQNAO5uP9wqGddKH7-w&sg_fe=flights&ei=7oUja_XhH7eQ4O0P76nUiAI 200
+INFO:avrupa:CGN-IST|2027-06-03 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMDMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:CGN-IST|2027-06-03 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMDMoAGoFEgNDR05yBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490161_AeR99zkkVMKhl2GK-v59NHbqxRakUHgUIZ6Gpyf0ONT5YWNU8w&sg_fe=flights&ei=8YUja_TKN9eo4O0Pq7zgsQY 200
+INFO:avrupa:CGN-IST|2027-06-03 deneme 5/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNBTVNyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:AMS-IST|2027-06-23 deneme 1/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjctMDYtMjMoAGoFEgNBTVNyBRIDSVNUQgMBAQFIAZgBAg%253D%253D%26hl%3Dtr%26curr%3DTRY%26gl%3DTR&sig=1797490165_AeR99zmgPuhIZ83nrnxUN4dLddVB5Z36pfLEIyd-frKU9kJ4AA&sg_fe=flights&ei=9YUja-a_Mpul4O0P27u42Aw 200
+INFO:avrupa:AMS-IST|2027-06-23 deneme 2/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNBTVNyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:AMS-IST|2027-06-23 deneme 3/5: SayfaHatasi: sayfada uçuş verisi (ds:1) yok
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNBTVNyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:AMS-IST|2027-06-23 deneme 4/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+INFO:primp:response: https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDYtMjMoAGoFEgNBTVNyBRIDSVNUQgMBAQFIAZgBAg%3D%3D&hl=tr&curr=TRY&gl=TR 200
+INFO:avrupa:AMS-IST|2027-06-23 deneme 5/5: SayfaHatasi: uçuş verisinin biçimi değişmiş
+ERROR:avrupa:Üst üste 25 hata; tarama kesildi.
