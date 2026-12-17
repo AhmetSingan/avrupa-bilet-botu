@@ -173,8 +173,15 @@ class Bot:
     def ozet_zamani(self) -> bool:
         if self.depo.oku("son_ozet") is None:
             return True
-        aksam = self.saat().hour >= self.cfg["ozet_saati"]
-        return (aksam and self.zamani_geldi("son_ozet", 12)) or self.zamani_geldi("son_ozet", 30)
+        # GitHub koşuları saatlerce geciktirebiliyor: akşamı kaçıran özet,
+        # gece yarısı değil sabah 8'den sonraki ilk koşuda gider.
+        an = self.saat()
+        if an.hour < 8:
+            return False
+        sinir = an.replace(hour=self.cfg["ozet_saati"], minute=0, second=0, microsecond=0)
+        if an < sinir:
+            sinir -= timedelta(days=1)
+        return datetime.fromisoformat(self.depo.oku("son_ozet")) < sinir
 
     def calis(self, limit: int | None = None) -> None:
         self.tara(limit)

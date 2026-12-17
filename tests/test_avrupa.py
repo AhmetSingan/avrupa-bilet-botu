@@ -187,3 +187,18 @@ def test_koln_gelis_duraktan_donus_alarm_verir(tmp_path):
     d.ozel = {"SAW-CGN|2027-04-20": 6000, "CDG-SAW|2027-04-28": 6000}
     d.kos(limit=2000)                                 # yeniden indi
     assert len(d.mesajlar) == n + 1 and "altına düştü" in d.mesajlar[-1]
+
+
+def test_ozet_geciken_kosuda_kaybolmaz(tmp_path):
+    an = [datetime(2026, 12, 16, 15, 13)]
+    bot = Bot(CFG, Depo(str(tmp_path / "o.db")), None, saat=lambda: an[0])
+    assert bot.ozet_zamani()                       # ilk özet hemen
+    bot.damgala("son_ozet")
+    for zaman, gerekli in [((16, 17), False), ((16, 18), True), ((17, 2), False),
+                           ((17, 8), True)]:
+        an[0] = datetime(2026, 12, *zaman, 30)
+        assert bot.ozet_zamani() is gerekli, zaman
+    bot.damgala("son_ozet")                        # sabah gitti
+    assert not bot.ozet_zamani()
+    an[0] = datetime(2026, 12, 17, 18, 30)         # akşamki yine gider
+    assert bot.ozet_zamani()
