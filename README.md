@@ -5,7 +5,9 @@ Sabiha Gökçen ve İstanbul Havalimanı'ndan Amsterdam, Brüksel (BRU, CRL) vey
 
 - **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 7.000 TL'nin altına düşünce.
 - **Özet:** her akşam günün fiyatları.
-- Günde 2 koşu (07:11, 18:11 TR; GitHub geciktirebilir), GitHub Actions. Durum `bot-state` dalında.
+- **Fiyat kaynağı:** Travelpayouts/Aviasales veri servisi (son aramalarda görülen fiyatlar,
+  her tarihte yok), açık olduğunda Google Flights.
+- Aviasales günde 6, Google 2 koşuda (GitHub geciktirebilir), GitHub Actions. Durum `bot-state` dalında.
 
 Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Alarm ve özetten
 önce seçilen iki uçuş yeniden sorgulanır.
@@ -23,7 +25,8 @@ Her yön ayrı taranır, gidiş + dönüş eşleşmeleri yerelde hesaplanır. Al
 ## Kurulum
 
 1. Telegram'da bota bir mesaj gönder (chat id buradan kendiliğinden bulunur).
-2. Settings → Secrets and variables → Actions: `TELEGRAM_BOT_TOKEN`.
+2. Settings → Secrets and variables → Actions: `TELEGRAM_BOT_TOKEN` ve
+   `TRAVELPAYOUTS_TOKEN` (Travelpayouts → Profile → API token).
 
 `TELEGRAM_CHAT_ID` isteğe bağlıdır; verilirse o kullanılır.
 

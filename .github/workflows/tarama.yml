@@ -1,11 +1,12 @@
 # İstanbul (SAW, IST) → Amsterdam / Brüksel / Paris taraması.
-# Günde 2 koşu. Durum `bot-state` dalında tek commit olarak tutulur.
+# Aviasales günde 6, Google günde 2 koşuda. Durum `bot-state` dalında tek commit olarak tutulur.
 # Gerekli secret: TELEGRAM_BOT_TOKEN (TELEGRAM_CHAT_ID isteğe bağlı)
 name: Avrupa tarama
 
 on:
   schedule:
     - cron: '11 4,15 * * *'   # 07:11 ve 18:11 TR; GitHub saatlerce geciktirebiliyor
+    - cron: '37 7,10,13,19 * * *'   # yalnızca Aviasales
   workflow_dispatch:
     inputs:
       komut:
@@ -49,7 +50,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -u -m avrupa.bot ${{ inputs.komut == 'ozet' && '--ozet' || '' }}
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: python -u -m avrupa.bot ${{ inputs.komut == 'ozet' && '--ozet' || '' }} ${{ startsWith(github.event.schedule, '37 ') && '--googlesiz' || '' }}
 
       - name: Durumu kaydet
         if: always()

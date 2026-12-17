@@ -209,3 +209,41 @@ def test_ozet_geciken_kosuda_kaybolmaz(tmp_path):
     assert not bot.ozet_zamani()
     an[0] = datetime(2026, 12, 17, 18, 30)         # akşamki yine gider
     assert bot.ozet_zamani()
+
+
+def test_aviasales_google_kapaliyken_yeter(tmp_path):
+    from types import SimpleNamespace
+
+    from avrupa import aviasales
+
+    def k(nereden, nereye, zaman, fiyat, kod, aktarma=0):
+        return {"origin_airport": nereden, "destination_airport": nereye, "departure_at": zaman,
+                "price": fiyat, "airline": kod, "transfers": aktarma, "duration_to": 220}
+
+    veri = {("IST", "PAR", "2027-04"): [
+                k("IST", "CDG", "2027-04-20T10:00:00+03:00", 1900, "TK"),
+                k("SAW", "ORY", "2027-04-20T08:50:00+03:00", 2000, "PC"),
+                k("SAW", "CDG", "2027-04-20T08:40:00+03:00", 100, "VF", aktarma=1),
+                k("SAW", "CDG", "2027-04-02T08:40:00+03:00", 100, "VF")],   # tarih dışı
+            ("AMS", "IST", "2027-04"): [k("AMS", "SAW", "2027-04-29T12:30:00+02:00", 2500, "VF")]}
+    istekler = []
+
+    def al(url, headers, timeout, params):
+        istekler.append(params)
+        ana = params["origin"], params["destination"], params["departure_at"]
+        return SimpleNamespace(raise_for_status=lambda: None,
+                               json=lambda: {"data": veri.get(ana, [])})
+
+    def engel(b, cfg):
+        raise google.SayfaHatasi("engel")
+
+    mesajlar = []
+    bot = Bot(CFG, Depo(str(tmp_path / "v.db")), lambda m: mesajlar.append(m) or True, engel,
+              lambda s: None, lambda: datetime(2026, 12, 17, 12),
+              hazir=lambda liste: aviasales.getir(CFG, liste, "x", al))
+    bot.calis()
+    assert len(istekler) < 30
+    # THY 1900+1128, AJet 2500+1025
+    assert "altına düştü" in mesajlar[0] and "6.553 TL" in mesajlar[0]
+    assert "10:00–12:40" in mesajlar[0] and "12:30–17:10" in mesajlar[0]
+    assert "günün fiyatları" in mesajlar[1] and len(mesajlar) == 2

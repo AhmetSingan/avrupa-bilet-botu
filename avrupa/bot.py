@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import requests
 
-from . import google
+from . import aviasales, google
 from .depo import Depo
 from .plan import Bacak, Secenek, bacaklar, cesitli, secenekler
 
@@ -46,9 +46,11 @@ def gun(d: date) -> str:
 
 class Bot:
     def __init__(self, cfg: dict, depo: Depo, gonder, sorgula=google.en_ucuz,
-                 bekle=time.sleep, saat=simdi):
+                 bekle=time.sleep, saat=simdi, hazir=None, google_acik=True):
         self.cfg, self.depo, self.gonder = cfg, depo, gonder
         self.sorgula, self.bekle, self.saat = sorgula, bekle, saat
+        # hazir: bacak listesi alıp {Bacak: Ucus} veren toplu kaynak (Aviasales)
+        self.hazir, self.google_acik = hazir, google_acik
         self.bacaklar = bacaklar(cfg, saat().date())
         self.gecerli = {b.anahtar for b in self.bacaklar}
         self.taze: set[str] = set()     # bu koşuda başarıyla bakılanlar
@@ -86,7 +88,8 @@ class Bot:
             if deneme < DENEME:
                 self.bekle(1.5)
         if not oldu and bos < 3:
-            self.hatali.add(b.anahtar)
+            if b.anahtar not in self.taze:     # Aviasales fiyatı varsa o geçerli
+                self.hatali.add(b.anahtar)
             self.ust_uste += 1
             return
         self.ust_uste = 0
@@ -96,6 +99,12 @@ class Bot:
             self.fiyatli += 1
         log.info("%s -> %s", b.anahtar,
                  f"{tl(ucus.tl)} {ucus.havayolu}" if ucus else "uçuş yok")
+
+    def hazirlari_al(self) -> None:
+        for b, ucus in self.hazir(self.bacaklar).items():
+            self.depo.kaydet(b, ucus, self.saat())
+            self.taze.add(b.anahtar)
+            self.fiyatli += 1
 
     def tara(self, limit: int | None) -> None:
         plan = self.siradakiler(limit)
@@ -117,6 +126,11 @@ class Bot:
             if f.bacak.anahtar not in self.hatali
         ])
 
+    def taze_liste(self) -> list[Secenek]:
+        """İki uçuşuna da bu koşuda bakılmış seçenekler."""
+        return [s for s in self.liste()
+                if {s.gidis.bacak.anahtar, s.donus.bacak.anahtar} <= self.taze]
+
     def dogrula(self, olcut) -> Secenek | None:
         """`olcut`e göre en iyinin iki bacağı da bu koşuda görülene dek yeniden sor."""
         for _ in range(self.cfg["dogrulama_turu"]):
@@ -128,13 +142,12 @@ class Bot:
                     if f.bacak.anahtar not in self.taze]
             if not eski:
                 return aday
-            if self.ust_uste >= UST_USTE_HATA:
-                return None
+            if not self.google_acik or self.ust_uste >= UST_USTE_HATA:
+                break
             for b in eski:
                 self.bak(b)
                 self.bekle(random.uniform(*self.cfg["bekleme_sn"]))
-        taze = [s for s in self.liste()
-                if {s.gidis.bacak.anahtar, s.donus.bacak.anahtar} <= self.taze]
+        taze = self.taze_liste()
         return min(taze, key=olcut) if taze else None
 
     def zamani_geldi(self, ad: str, saat: float) -> bool:
@@ -169,29 +182,33 @@ class Bot:
         return datetime.fromisoformat(self.depo.oku("son_ozet")) < sinir
 
     def calis(self, limit: int | None = None) -> None:
-        self.tara(limit)
+        if self.hazir:
+            self.hazirlari_al()
+        if self.google_acik:
+            self.tara(limit)
         en_ucuz = self.dogrula(lambda s: (s.ucak_tl, s.toplam))
         en_uygun = self.dogrula(lambda s: (s.toplam, s.ucak_tl))
         log.info("Koşu: %d başarılı, %d hatalı, %d fiyatlı.",
                  len(self.taze), len(self.hatali), self.fiyatli)
 
-        sorunlu = (self.ust_uste >= UST_USTE_HATA
-                   or (self.fiyatli == 0 and len(self.taze) + len(self.hatali) >= 20))
+        sorunlu = self.fiyatli == 0 and (
+            not self.google_acik or self.ust_uste >= UST_USTE_HATA
+            or len(self.taze) + len(self.hatali) >= 20)
         if sorunlu:
             if self.zamani_geldi("son_uyari", 20) and self.gonder(
                     "⚠️ <b>Avrupa bilet botu fiyat okuyamıyor</b>\n\n"
                     f"Son hata: <code>{html.escape(self.son_hata[:300]) or '-'}</code>\n"
-                    "Google engellemiş ya da sayfa yapısını değiştirmiş olabilir."):
+                    "Ne Aviasales'ten ne Google'dan fiyat geldi."):
                 self.damgala("son_uyari")
             return
         if en_ucuz:
             log.info("Alarm adayı: %s kişi başı bagajlı (%s / %s)", tl(en_ucuz.ucak_tl),
                      en_ucuz.gidis.bacak.anahtar, en_ucuz.donus.bacak.anahtar)
         if en_ucuz and self.alarm_gerekli(en_ucuz):
-            if self.gonder(mesaj(self.cfg, "alarm", en_ucuz, self.liste())):
+            if self.gonder(mesaj(self.cfg, "alarm", en_ucuz, self.taze_liste())):
                 self.depo.yaz("son_alarm_tl", en_ucuz.ucak_tl)
         if en_uygun and self.ozet_zamani():
-            if self.gonder(mesaj(self.cfg, "ozet", en_uygun, self.liste())):
+            if self.gonder(mesaj(self.cfg, "ozet", en_uygun, self.taze_liste())):
                 self.damgala("son_ozet")
 
 
@@ -241,8 +258,9 @@ def mesaj(cfg: dict, tur: str, s: Secenek, liste: list[Secenek]) -> str:
                       f"({ucuz.gidis.bacak.nereden}→{ucuz.gidis.bacak.nereye}, "
                       f"{ucuz.donus.bacak.nereden}→{ucuz.donus.bacak.nereye}). "
                       f"Alarm sınırı: {tl(cfg['esik_kisi_basi_tl'])}."]
-    satir += ["", "Bagaj (20 kg) farkı ve kara yolu tahminidir; kesin fiyatı "
-                  "havayolunda görün. Gidiş ve dönüş ayrı bilettir."]
+    satir += ["", "Fiyat son günlerde yapılan aramalardan olabilir, değişmiş olabilir. "
+                  "Bagaj farkı ve kara yolu tahminidir. Kesin fiyatı havayolunda görün; "
+                  "gidiş ve dönüş ayrı bilettir."]
     return "\n".join(satir)
 
 
@@ -300,6 +318,7 @@ def main() -> int:
     p.add_argument("--rapor", action="store_true")
     p.add_argument("--ozet", action="store_true",
                    help="Taramadan, kayıtlı fiyatlarla özeti hemen gönder")
+    p.add_argument("--googlesiz", action="store_true", help="Yalnızca Aviasales'e bak")
     p.add_argument("--db", default=os.path.join(KLASOR, "..", "state", "avrupa.db"))
     a = p.parse_args()
     logging.basicConfig(level=logging.INFO, stream=sys.stdout,
@@ -310,7 +329,13 @@ def main() -> int:
         cfg = json.load(fh)
 
     depo = Depo(a.db)
-    bot = Bot(cfg, depo, (lambda m: False) if a.sessiz else (lambda m: telegram(m, depo)))
+    bot = Bot(cfg, depo, (lambda m: False) if a.sessiz else (lambda m: telegram(m, depo)),
+              google_acik=not a.googlesiz)
+    token = os.environ.get("TRAVELPAYOUTS_TOKEN", "").strip()
+    if token:
+        bot.hazir = lambda liste: aviasales.getir(cfg, liste, token)
+    else:
+        log.warning("TRAVELPAYOUTS_TOKEN yok; yalnızca Google taranacak.")
 
     if a.rapor:
         for s in cesitli(bot.liste(), 20):
