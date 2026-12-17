@@ -1,0 +1,35 @@
+bot | GhwSCjIwMjctMDQtMjAoAGoFEgNTQVdyBRIDQ0RHQgMBAQFIAZgBAg==
+     5 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Dünyanın her yerine ucuz uçuşları bulup biletinizi ayırtın -')
+     3 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+bot search | GhwSCjIwMjctMDQtMjAoAGoFEgNTQVdyBRIDQ0RHQgMBAQFIAZgBAg==
+     4 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+     4 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Dünyanın her yerine ucuz uçuşları bulup biletinizi ayırtın -')
+tarayici bicimi | CBwQAhoeEgoyMDI3LTA0LTIwagcIARIDU0FXcgcIARIDQ0RHQAFIAXABggELCP___________wGYAQI
+     6 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Dünyanın her yerine ucuz uçuşları bulup biletinizi ayırtın -')
+     2 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+tarayici flights | CBwQAhoeEgoyMDI3LTA0LTIwagcIARIDU0FXcgcIARIDQ0RHQAFIAXABggELCP___________wGYAQI
+     6 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Dünyanın her yerine ucuz uçuşları bulup biletinizi ayırtın -')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Google Uçuş Arama')
+tfu | CBwQAhoeEgoyMDI3LTA0LTIwagcIARIDU0FXcgcIARIDQ0RHQAFIAXABggELCP___________wGYAQI
+     6 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Dünyanın her yerine ucuz uçuşları bulup biletinizi ayırtın -')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Google Uçuş Arama')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+stop0 | CBwQAhogEgoyMDI3LTA0LTIwKABqBwgBEgNTQVdyBwgBEgNDREdAAUgBcAGCAQsI____________AZgBAg
+     7 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Dünyanın her yerine ucuz uçuşları bulup biletinizi ayırtın -')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+ingilizce | CBwQAhoeEgoyMDI3LTA0LTIwagcIARIDU0FXcgcIARIDQ0RHQAFIAXABggELCP___________wGYAQI
+     4 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Find Cheap Flights Worldwide &amp; Book Your Ticket - Google')
+     3 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Google Flights')
+q ingilizce | Flights from SAW to CDG on 2027-04-20 one way
+     5 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Find Cheap Flights Worldwide &amp; Book Your Ticket - Google')
+     3 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+sade | CBwQAhoeEgoyMDI3LTA0LTIwagcIARIDU0FXcgcIARIDQ0RHQAFIAXABggELCP___________wGYAQI
+     5 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+     2 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Find Cheap Flights Worldwide &amp; Book Your Ticket - Google')
+     1 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Google Flights')
+JFK-LAX | CBwQAhoeEgoyMDI3LTA0LTIwagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI
+     3 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Verifying...')
+     3 ("SayfaHatasi('uçuş verisinin biçimi değişmiş')", 'Find Cheap Flights Worldwide &amp; Book Your Ticket - Google')
+     2 ("SayfaHatasi('sayfada uçuş verisi (ds:1) yok')", 'Google Flights')
