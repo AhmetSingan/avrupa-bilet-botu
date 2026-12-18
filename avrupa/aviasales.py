@@ -12,14 +12,17 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .google import Ucus
+from .google import Ucus, etiket, uygun_mu
 from .plan import Bacak, kisi_basi
 
 log = logging.getLogger("avrupa")
 ADRES = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 SEHIR = {"AMS": "AMS", "BRU": "BRU", "CRL": "BRU", "CDG": "PAR", "ORY": "PAR"}
 HAVAYOLU = {"PC": "Pegasus", "VF": "AJet", "TK": "Turkish Airlines", "TO": "Transavia",
-            "HV": "Transavia", "KL": "KLM", "AF": "Air France", "SN": "Brussels Airlines"}
+            "HV": "Transavia", "KL": "KLM", "AF": "Air France", "SN": "Brussels Airlines",
+            "JU": "Air Serbia", "LO": "LOT", "W6": "Wizz Air", "W4": "Wizz Air",
+            "LH": "Lufthansa", "LX": "Swiss", "OS": "Austrian", "A3": "Aegean",
+            "RO": "TAROM", "FB": "Bulgaria Air", "U2": "easyJet", "XQ": "SunExpress"}
 
 
 def ayristir(kayit: dict, cfg: dict) -> tuple[Bacak, Ucus]:
@@ -29,9 +32,10 @@ def ayristir(kayit: dict, cfg: dict) -> tuple[Bacak, Ucus]:
     sure = kayit.get("duration_to") or kayit.get("duration") or 0
     varis = (kalkis + timedelta(minutes=sure)).astimezone(ZoneInfo(dilim))
     kod = kayit["airline"]
+    aktarma = int(kayit.get("transfers") or 0)
     return (Bacak(kayit["origin_airport"], nereye, kalkis.date()),
-            Ucus(int(kayit["price"]) * cfg["koltuk"], HAVAYOLU.get(kod, kod),
-                 int(kayit.get("transfers") or 0), f"{kalkis:%H:%M}", f"{varis:%H:%M}"))
+            Ucus(int(kayit["price"]) * cfg["koltuk"], etiket(HAVAYOLU.get(kod, kod), aktarma),
+                 aktarma, f"{kalkis:%H:%M}", f"{varis:%H:%M}", sure))
 
 
 def getir(cfg: dict, bacaklar: list[Bacak], token: str, al=requests.get) -> dict[Bacak, Ucus]:
@@ -46,7 +50,8 @@ def getir(cfg: dict, bacaklar: list[Bacak], token: str, al=requests.get) -> dict
         try:
             r = al(ADRES, headers={"X-Access-Token": token}, timeout=40, params={
                 "origin": nereden, "destination": nereye, "departure_at": ay,
-                "one_way": "true", "direct": "true", "unique": "false",
+                "one_way": "true",
+                "direct": "false" if cfg["max_aktarma"] else "true", "unique": "false",
                 "sorting": "price", "currency": "try", "market": "tr", "limit": 1000})
             r.raise_for_status()
             kayitlar = r.json().get("data") or []
@@ -58,7 +63,7 @@ def getir(cfg: dict, bacaklar: list[Bacak], token: str, al=requests.get) -> dict
                 b, u = ayristir(k, cfg)
             except (KeyError, TypeError, ValueError):
                 continue
-            if b not in istenen or u.aktarma > cfg["max_aktarma"]:
+            if b not in istenen or not uygun_mu(u, cfg):
                 continue
             eski = sonuc.get(b)
             if eski is None or (kisi_basi(cfg, u.tl, u.havayolu)

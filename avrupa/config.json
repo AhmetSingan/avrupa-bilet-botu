@@ -17,7 +17,8 @@
   "gece_max": 10,
   "koltuk": 3,
   "bebek": 1,
-  "max_aktarma": 0,
+  "max_aktarma": 1,
+  "max_sure_dk": 360,
 
   "gezilecek": ["Amsterdam", "Brüksel", "Paris"],
   "eur_try": 55.3,

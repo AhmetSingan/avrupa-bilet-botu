@@ -29,6 +29,19 @@ class Ucus:
     aktarma: int
     kalkis: str
     varis: str
+    sure_dk: int | None = None   # aktarma beklemesi dahil toplam süre
+
+
+def etiket(havayolu: str, aktarma: int) -> str:
+    """Aktarmalı uçuş mesajlarda ayrıca görünsün diye adına eklenir."""
+    return f"{havayolu} (aktarmalı)" if aktarma else havayolu
+
+
+def uygun_mu(u: "Ucus", cfg: dict) -> bool:
+    """Aktarma sınırı; aktarmalıda toplam süre de bilinmeli ve sınırı aşmamalı."""
+    if u.aktarma > cfg["max_aktarma"]:
+        return False
+    return u.aktarma == 0 or (u.sure_dk is not None and u.sure_dk <= cfg["max_sure_dk"])
 
 
 def sorgu(bacak: Bacak, cfg: dict):
@@ -97,12 +110,15 @@ def ayristir(html: str) -> list[Ucus]:
                 if not tl:
                     continue  # satışta ama fiyatı gösterilmiyor
                 parcalar = ucus[2]
+                aktarma = len(parcalar) - 1
+                sure = ucus[9] if len(ucus) > 9 and isinstance(ucus[9], int) else None
                 ucuslar.append(Ucus(
                     tl=int(tl),
-                    havayolu=", ".join(ucus[1]),
-                    aktarma=len(parcalar) - 1,
+                    havayolu=etiket(", ".join(ucus[1]), aktarma),
+                    aktarma=aktarma,
                     kalkis=_saat(parcalar[0][8]),
                     varis=_saat(parcalar[-1][10]),
+                    sure_dk=sure,
                 ))
             except (IndexError, TypeError, ValueError):
                 bozuk += 1
@@ -114,6 +130,5 @@ def ayristir(html: str) -> list[Ucus]:
 
 
 def en_ucuz(bacak: Bacak, cfg: dict) -> Ucus | None:
-    uygun = [u for u in ayristir(indir(bacak, cfg))
-             if u.aktarma <= cfg["max_aktarma"]]
+    uygun = [u for u in ayristir(indir(bacak, cfg)) if uygun_mu(u, cfg)]
     return min(uygun, key=lambda u: kisi_basi(cfg, u.tl, u.havayolu)) if uygun else None

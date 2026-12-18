@@ -1,7 +1,7 @@
 # Avrupa turu bilet botu
 
 Sabiha Gökçen ve İstanbul Havalimanı'ndan Amsterdam, Brüksel (BRU, CRL) veya Paris'e
-(CDG, ORY) gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları, aktarmasız, 8–10 gece, gidiş 15 Nisan – 30 Haziran 2027.
+(CDG, ORY) gidiş; dönüş bu şehirlerin herhangi birinden. Bütün havayolları; aktarmasız ya da tek aktarmalı (aktarma dahil en fazla 6 saat, mesajda "aktarmalı" yazar), 8–10 gece, gidiş 15 Nisan – 30 Haziran 2027.
 
 - **Alarm:** kişi başı gidiş-dönüş, 20 kg bagajlı fiyat 7.000 TL'nin altına düşünce.
 - **Özet:** her akşam günün fiyatları.

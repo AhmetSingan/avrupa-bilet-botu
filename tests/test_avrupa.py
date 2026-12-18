@@ -216,14 +216,15 @@ def test_aviasales_google_kapaliyken_yeter(tmp_path):
 
     from avrupa import aviasales
 
-    def k(nereden, nereye, zaman, fiyat, kod, aktarma=0):
+    def k(nereden, nereye, zaman, fiyat, kod, aktarma=0, sure=220):
         return {"origin_airport": nereden, "destination_airport": nereye, "departure_at": zaman,
-                "price": fiyat, "airline": kod, "transfers": aktarma, "duration_to": 220}
+                "price": fiyat, "airline": kod, "transfers": aktarma, "duration_to": sure}
 
     veri = {("IST", "PAR", "2027-04"): [
                 k("IST", "CDG", "2027-04-20T10:00:00+03:00", 1900, "TK"),
                 k("SAW", "ORY", "2027-04-20T08:50:00+03:00", 2000, "PC"),
-                k("SAW", "CDG", "2027-04-20T08:40:00+03:00", 100, "VF", aktarma=1),
+                k("SAW", "CDG", "2027-04-20T08:40:00+03:00", 100, "JU", aktarma=1, sure=420),  # 7 saat
+                k("SAW", "CDG", "2027-04-20T08:40:00+03:00", 100, "VF", aktarma=2, sure=300),
                 k("SAW", "CDG", "2027-04-02T08:40:00+03:00", 100, "VF")],   # tarih dışı
             ("AMS", "IST", "2027-04"): [k("AMS", "SAW", "2027-04-29T12:30:00+02:00", 2500, "VF")]}
     istekler = []
@@ -247,3 +248,20 @@ def test_aviasales_google_kapaliyken_yeter(tmp_path):
     assert "altına düştü" in mesajlar[0] and "6.553 TL" in mesajlar[0]
     assert "10:00–12:40" in mesajlar[0] and "12:30–17:10" in mesajlar[0]
     assert "günün fiyatları" in mesajlar[1] and len(mesajlar) == 2
+
+
+def test_aktarmali_sure_siniri():
+    from avrupa import aviasales
+
+    def k(aktarma, sure, kod="JU"):
+        return {"origin_airport": "IST", "destination_airport": "CDG",
+                "departure_at": "2027-04-20T07:00:00+03:00", "price": 1000,
+                "airline": kod, "transfers": aktarma, "duration_to": sure}
+
+    _, u = aviasales.ayristir(k(1, 330), CFG)
+    assert u.havayolu == "Air Serbia (aktarmalı)" and google.uygun_mu(u, CFG)
+    _, u = aviasales.ayristir(k(1, 361), CFG)
+    assert not google.uygun_mu(u, CFG)
+    _, u = aviasales.ayristir(k(0, 230, "TK"), CFG)
+    assert u.havayolu == "Turkish Airlines" and google.uygun_mu(u, CFG)
+    assert not google.uygun_mu(google.Ucus(1, "X (aktarmalı)", 1, "1", "2"), CFG)  # süre bilinmiyor
