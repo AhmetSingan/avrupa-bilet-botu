@@ -17,7 +17,7 @@ from .plan import Bacak, kisi_basi
 
 log = logging.getLogger("avrupa")
 ADRES = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
-SEHIR = {"AMS": "AMS", "BRU": "BRU", "CRL": "BRU", "CDG": "PAR", "ORY": "PAR"}
+SEHIR = {"AMS": "AMS", "BRU": "BRU", "CRL": "BRU", "CDG": "PAR", "ORY": "PAR", "CGN": "CGN"}
 HAVAYOLU = {"PC": "Pegasus", "VF": "AJet", "TK": "Turkish Airlines", "TO": "Transavia",
             "HV": "Transavia", "KL": "KLM", "AF": "Air France", "SN": "Brussels Airlines",
             "JU": "Air Serbia", "LO": "LOT", "W6": "Wizz Air", "W4": "Wizz Air",

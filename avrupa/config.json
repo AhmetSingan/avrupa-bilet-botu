@@ -1,7 +1,7 @@
 {
   "kalkis": {
-    "SAW": ["AMS", "BRU", "CRL", "CDG", "ORY"],
-    "IST": ["AMS", "BRU", "CDG", "ORY"]
+    "SAW": ["AMS", "BRU", "CRL", "CDG", "ORY", "CGN"],
+    "IST": ["AMS", "BRU", "CDG", "ORY", "CGN"]
   },
   "kalkis_adlari": { "SAW": "Sabiha Gökçen", "IST": "İstanbul Havalimanı" },
   "havaalanlari": {
@@ -9,7 +9,8 @@
     "BRU": "Brüksel",
     "CRL": "Brüksel",
     "CDG": "Paris",
-    "ORY": "Paris"
+    "ORY": "Paris",
+    "CGN": "Köln"
   },
   "gidis_ilk": "2027-04-15",
   "gidis_son": "2027-06-30",
@@ -25,8 +26,12 @@
   "kara_yolu_eur": {
     "Amsterdam-Brüksel": 30,
     "Brüksel-Paris": 35,
-    "Amsterdam-Paris": 60
+    "Amsterdam-Paris": 60,
+    "Köln-Brüksel": 35,
+    "Köln-Amsterdam": 40,
+    "Köln-Paris": 65
   },
+  "tek_uc": ["Köln"],
   "havaalani_ek_eur": { "CRL": 20 },
 
   "bagaj_tl": { "Pegasus": 2057, "AJet": 1025, "Turkish Airlines": 1128, "diger": 2000 },

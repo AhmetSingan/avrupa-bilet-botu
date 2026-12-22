@@ -106,6 +106,8 @@ def secenekler(cfg: dict, fiyatlar: list[Fiyat]) -> list[Secenek]:
     Sabiha'dan gidip İstanbul Havalimanı'na dönmek (ve tersi) de geçerlidir.
     """
     ev = cfg["kalkis"]
+    adlar = cfg["havaalanlari"]
+    tek_uc = set(cfg.get("tek_uc", []))  # yalnızca bir uçta olabilir (Köln'e gidip Köln'den dönülmez)
     donusler: dict[date, list[Fiyat]] = {}
     for f in fiyatlar:
         if f.bacak.nereye in ev:
@@ -119,6 +121,8 @@ def secenekler(cfg: dict, fiyatlar: list[Fiyat]) -> list[Secenek]:
         for gece in range(cfg["gece_min"], cfg["gece_max"] + 1):
             for d in donusler.get(g.bacak.gun + timedelta(days=gece), []):
                 cift = (g.bacak.nereye, d.bacak.nereden)
+                if adlar[cift[0]] in tek_uc and adlar[cift[1]] in tek_uc:
+                    continue
                 if cift not in kara:
                     kara[cift] = kara_yolu(cfg, *cift)
                 sonuc.append(Secenek(g, d, kisi_basi(cfg, g.tl, g.havayolu),

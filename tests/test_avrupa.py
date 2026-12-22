@@ -53,7 +53,7 @@ def test_tarih_araligi():
     donus = [x.gun for x in b if x.nereye == "IST"]
     assert min(gidis) == date(2027, 4, 15) and max(gidis) == date(2027, 6, 30)
     assert min(donus) == date(2027, 4, 23) and max(donus) == date(2027, 7, 10)
-    assert {x.nereye for x in b if x.nereden == "SAW"} == {"AMS", "BRU", "CRL", "CDG", "ORY"}
+    assert {x.nereye for x in b if x.nereden == "SAW"} == {"AMS", "BRU", "CRL", "CDG", "ORY", "CGN"}
 
 
 def test_kara_yolu_sirasi():
@@ -265,3 +265,15 @@ def test_aktarmali_sure_siniri():
     _, u = aviasales.ayristir(k(0, 230, "TK"), CFG)
     assert u.havayolu == "Turkish Airlines" and google.uygun_mu(u, CFG)
     assert not google.uygun_mu(google.Ucus(1, "X (aktarmalı)", 1, "1", "2"), CFG)  # süre bilinmiyor
+
+
+def test_koln_yalniz_bir_ucta():
+    from avrupa.plan import Fiyat, secenekler
+    g = date(2027, 5, 3)
+    def f(a, b, gun, tl=3000):
+        return Fiyat(Bacak(a, b, gun), tl, "AJet", "10:00", "12:00", "x")
+    liste = [f("SAW", "CGN", g), f("CGN", "SAW", g + timedelta(days=9)),
+             f("AMS", "SAW", g + timedelta(days=9), 9000)]
+    s = secenekler(CFG, liste)
+    ciftler = {(x.gidis.bacak.nereye, x.donus.bacak.nereden) for x in s}
+    assert ("CGN", "CGN") not in ciftler and ("CGN", "AMS") in ciftler
